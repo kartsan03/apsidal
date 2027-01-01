@@ -13,7 +13,8 @@ python3 -m apsidal serve --data data --static web --port 8080
 Open [the inspector](http://127.0.0.1:8080/#/inspector). It starts with rail 2570. The archived `launch` report lists the payee as operator, while the corrected `main` report agrees with the chain. Joining on the wrong address would leave 23,511.987615 axlUSDC out of the Q1 total.
 
 - **Any rail.** Enter a rail ID or an address. The browser asks GLIF RPC for the roles and the SRA binding, and uses a public fallback node if GLIF fails.
-- **Live ledger.** The page opens on a pinned snapshot without contacting other hosts. **Sync live mainnet** adds newer payments. **Exclude top payer** cuts the archived total from 104,226.533723 to 1,241.279774 axlUSDC.
+- **Live ledger.** The page opens on a SHA-256 verified Q1 baseline and then syncs with mainnet by itself, adding newer payments. If no live source answers, the baseline stays open. **Q1 baseline** returns to the pinned epoch at any time. **Hide top payer** cuts the baseline total from 104,226.533723 to 1,241.279774 axlUSDC.
+- **Offline.** Open `/?offline=1` to work only from the bundled files. Nothing is sent in that mode unless you press **Refresh live**.
 - **Wallet signature.** Connect a browser wallet and sign an EIP-191 message on any EVM chain. Switching to Filecoin 314 is optional. The browser recovers the signer and shows whether it matches. The app has no transaction call and submits nothing.
 - **Files.** Export `apsidal_dispute_2570.md` and `apsidal_bundle_2570.json`, or the same pair for another rail. **Verify** checks a bundle and saves `apsidal_receipt_verification.json`.
 

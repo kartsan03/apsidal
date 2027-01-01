@@ -1,4 +1,4 @@
-// Rail inspector. Rail 2570 opens with archived evidence. Every other rail is read from mainnet on request.
+// Rail inspector. Rail 2570 opens with pinned evidence. Every other rail is read from mainnet on request.
 import {canonicalJson, formatObjectionMarkdown} from './verifyReceipt.mjs';
 import {$, addr, button, copyAction, date, differing, esc, grid, heading, isAddress, label, num, roll, save, short, time} from './ui.js';
 import {decodeRail, readRail, rpcName, RPCS, scanAddress, utcOf, ZERO} from './rpc.js';
@@ -6,7 +6,7 @@ import {envelope, liveMarkdown, seal, signedMarkdown, signObjection, withDeclara
 import {fil, openWallet, parseAddress, wallet} from './wallet.js';
 import {bar, fixed} from './charts.js';
 
-export const desk = {endpoint:RPCS[0].url, query:'2570', results:new Map(), signatures:new Map(), busy:null, head:0};
+export const desk = {endpoint:RPCS[0].url, query:'2570', results:new Map(), signatures:new Map(), busy:null, head:0, via:RPCS[0].url};
 const MONTH = 86400n;
 // Exact token amount without trailing zeros.
 const units = (value,decimals) => {
@@ -32,8 +32,8 @@ export function createInspector({root, state, show, onRead}) {
         <button type="submit" class="btn solid" id="query-run">${roll('Query mainnet RPC')}</button></div>
       <div class="source"><label for="endpoint">RPC endpoint</label><input id="endpoint" type="url" value="${esc(desk.endpoint)}" spellcheck="false" autocomplete="off">
         <span role="group" aria-label="RPC presets">${RPCS.map(r => `<button type="button" data-rpc="${r.url}" aria-pressed="${r.url === desk.endpoint}">${r.name}</button>`).join('')}</span></div>
-      <div class="chips" role="group" aria-label="Quick queries">${[['2570','2570 · Case study'],['3572','3572'],['3580','3580'],['2925','2925 · Live']].map(([id,name]) =>
-        `<button type="button" data-ask="${id}" aria-pressed="${desk.query === id}">${name}</button>`).join('')}<button type="button" id="check-wallet" aria-pressed="${desk.query === wallet.address}">Check my wallet</button></div>
+      <div class="chips" role="group" aria-label="Quick queries">${[['2570','Role mismatch'],['3572'],['3580'],['2925','Live']].map(([id,name]) =>
+        `<button type="button" data-ask="${id}" aria-pressed="${desk.query === id}">${id}${name ? ` <span>${name}</span>` : ''}</button>`).join('')}<button type="button" id="check-wallet" aria-pressed="${desk.query === wallet.address}">Check my wallet</button></div>
       <p class="progress" id="progress" role="status"></p></form>`;
 
   function say(text,bad = false) {
@@ -72,7 +72,7 @@ export function createInspector({root, state, show, onRead}) {
     }
     desk.results.set(query,result);
     const epoch = Number(result.epoch ?? result.receipt?.epoch ?? 0);
-    if (epoch > desk.head) { desk.head = epoch; onRead(); }
+    if (epoch > desk.head) { Object.assign(desk,{head:epoch, via:result.endpoint ?? url}); onRead(); }
     if (desk.busy !== ticket) return;
     desk.busy = null;
     if (root.dataset.view === 'inspector' && desk.query === query) render();
@@ -93,7 +93,15 @@ export function createInspector({root, state, show, onRead}) {
     else openWallet(() => run(wallet.address));
   }
 
-  const origin = r => r.pinned ? 'Archived read' : rpcName(r.endpoint);
+  // Two figures in an open result come from the ledger. refresh() swaps them in place when a sync lands.
+  const counted = id => { const row = q1().rails.find(r => r.rail_id === id); return row ? `${fixed(row.gross_base_units,6,2)} axlUSDC counted in Q1` : 'Outside the Q1 ledger'; };
+  const paid = who => fixed(q1().rails.reduce((sum,r) => r.payer === who ? sum + BigInt(r.gross_base_units) : sum,0n),6,2) + ' axlUSDC';
+  function refresh() {
+    for (const node of root.querySelectorAll('[data-counted]')) node.textContent = counted(node.dataset.counted);
+    for (const node of root.querySelectorAll('[data-paid]')) node.textContent = paid(node.dataset.paid);
+    dots();
+  }
+  const origin = r => r.pinned ? 'Baseline read' : rpcName(r.endpoint);
   const bindingStrip = (payer,calls) => `<div class="binding"><p><span>Payer</span>${addr(payer)}</p>${calls.map(call => {
     const none = call.bound_to === ZERO;
     return `<p><span>bindingOf(payer, ${esc(call.second_argument_role)})</span><i class="${none ? '' : 'joined'}"></i>${none ? '<em>Unbound</em>' : addr(call.bound_to)}</p>`;
@@ -172,15 +180,15 @@ export function createInspector({root, state, show, onRead}) {
     const same = r && ['payer','operator','payee','token'].every(role => r.roles[role] === roles[role]);
     $('#result').innerHTML = `<div class="evidence">
       ${declarations.map(d => { const off = differing(d.declared_operator,operator); return `<section class="${off ? 'mismatch' : ''}">
-        ${label(d.ref === 'main' ? 'main PR #' + bundle.correction.number : 'launch · Archived')}
+        ${label(d.ref === 'main' ? 'main PR #' + bundle.correction.number : 'launch (archived)')}
         <p class="verdict">${off ? 'Lists the payee' : 'Matches operator'} <code>${short(d.declared_operator)}</code></p>
         ${grid(d.declared_operator,operator)}
         <p class="foot-note"><span>Commit ${esc(d.commit.slice(0,12))}</span><span>${off ? off + ' of 40 characters differ' : '0 characters differ'}</span></p></section>`; }).join('')}
       <section>
         ${label('getRail(2570)',`<button type="button" class="link" id="recheck">Re-check on ${esc(rpcName(desk.endpoint))} RPC</button>`)}
-        <p class="verdict">${r && !same ? 'Changed since the archive' : 'Operator on chain'} <code>${short(operator)}</code></p>
+        <p class="verdict">${r && !same ? 'Changed since the baseline' : 'Operator on chain'} <code>${short(operator)}</code></p>
         ${grid(operator)}
-        <p class="foot-note" id="recheck-state"><span>${r ? 'Live epoch ' : 'Epoch '}${num(r?.epoch ?? bundle.pinned_epoch)}</span><span>${r ? (same ? 'Same four roles as the archive' : 'Roles differ from the archive') : 'Archived RPC read'}</span></p>
+        <p class="foot-note" id="recheck-state"><span>${r ? 'Live epoch ' : 'Epoch '}${num(r?.epoch ?? bundle.pinned_epoch)}</span><span>${r ? (same ? 'Same four roles as the baseline' : 'Roles differ from the baseline') : 'Baseline RPC read'}</span></p>
       </section></div>
     ${bindingStrip(roles.payer,r?.onchain_proof.binding_of ?? bundle.onchain_proof.binding_of)}
     <div class="reconcile">${scenarios.map((s,i) => { const gap = BigInt(s.gross_base_units) - full; return `<section>
@@ -208,12 +216,11 @@ export function createInspector({root, state, show, onRead}) {
     const r = result.receipt, {roles} = r, past = r.roles_source !== 'getRail', same = r.payer_equals_operator, bound = r.onchain_proof.binding_of[0].bound_to;
     const card = (role,hit,note) => `<section class="${hit ? 'mismatch' : ''}">${label(role[0].toUpperCase() + role.slice(1))}
       <p class="verdict small"><code>${short(roles[role])}</code></p>${grid(roles[role])}<p class="foot-note"><span>${note}</span></p></section>`;
-    const q1Row = q1().rails.find(row => row.rail_id === r.rail_id);
     $('#result').innerHTML = `<div class="headline"><h4>Rail ${esc(r.rail_id)}</h4>
         <p>${same ? 'Payer and operator are the same address.' : 'Payer and operator are different addresses.'} ${bound === ZERO ? 'This pair has no bound orchestrator.' : 'The pair is bound to ' + addr(bound) + '.'}</p>
-        <p class="meta"><b>${result.pinned ? 'Archived' : past ? 'Settled rail' : 'Live'}</b><span>Epoch ${num(r.epoch)}</span><span>${esc(origin(result))}${result.ms ? ' · ' + (result.ms / 1000).toFixed(1) + ' s' : ''}</span></p></div>
+        <p class="meta"><b>${result.pinned ? 'Baseline' : past ? 'Settled rail' : 'Live'}</b><span>Epoch ${num(r.epoch)}</span><span>${esc(origin(result))}${result.ms ? ' in ' + (result.ms / 1000).toFixed(1) + ' s' : ''}</span></p></div>
       <div class="evidence roles">${card('payer',false,past ? 'From the Filecoin Pay API' : 'Returned by getRail')}${card('operator',same,same ? 'Same address as the payer' : past ? 'From the Filecoin Pay API' : 'Returned by getRail')}
-        ${card('payee',false,q1Row ? `${fixed(q1Row.gross_base_units,6,2)} axlUSDC counted in Q1` : 'Outside the Q1 ledger')}</div>
+        ${card('payee',false,`<span data-counted="${esc(r.rail_id)}">${counted(r.rail_id)}</span>`)}</div>
       ${bindingStrip(roles.payer,r.onchain_proof.binding_of)}
       <div class="ledger-split"><section>
           <form class="declare" id="declare"><label for="declared">Compare a published operator</label>
@@ -244,10 +251,10 @@ export function createInspector({root, state, show, onRead}) {
     const roleNames = r => ['payer','operator','payee'].filter(role => r[role] === who).join(', ');
     $('#result').innerHTML = `<div class="headline"><h4><code>${esc(short(who))}</code></h4>
         <p>${represented.length ? `Registered orchestrator for ${represented.length} Q1 rails.` : rails.length ? 'Appears on Filecoin Pay rails.' : 'No Filecoin Pay role found for this address.'}</p>
-        <p class="meta"><b>Live</b><span>Epoch ${num(result.epoch)}</span><span>${esc(rpcName(result.endpoint))} · ${(result.ms / 1000).toFixed(1)} s</span></p></div>
+        <p class="meta"><b>Live</b><span>Epoch ${num(result.epoch)}</span><span>${esc(rpcName(result.endpoint))} in ${(result.ms / 1000).toFixed(1)} s</span></p></div>
       <div class="tiles">${[['payer','Payer'],['operator','Operator'],['payee','Payee']].map(([role,name]) => tile(name,has(role).length ? has(role).length + more(role) : 0,has(role).length ? 'Filecoin Pay rails' : 'Not on any listed rail')).join('')}
         ${tile('Orchestrator',represented.length,represented.length ? 'Q1 rails through bindingOf' : 'No Q1 pair is bound to it')}</div>
-      <div class="holding"><p><span>FIL balance</span><b>${fil(result.balance)}</b></p><p><span>Q1 rails as payer</span><b>${fixed(has('payer').reduce((sum,r) => sum + BigInt(q1().rails.find(x => x.rail_id === r.rail_id)?.gross_base_units ?? 0),0n),6,2)} axlUSDC</b></p></div>
+      <div class="holding"><p><span>FIL balance</span><b>${fil(result.balance)}</b></p><p><span>Q1 rails as payer</span><b data-paid="${esc(who)}">${paid(who)}</b></p></div>
       ${rails.length || represented.length ? `<table class="found"><thead><tr><th>Rail</th><th>Role</th><th>Payer</th><th>Operator</th><th>Orchestrator</th><th></th></tr></thead><tbody>
         ${[...rails,...state.pinned.rails.filter(r => represented.includes(r.rail_id) && !rails.some(x => x.rail_id === r.rail_id)).map(r => ({...r, q1:true, bound_to:who}))].slice(0,30).map(r => `<tr><td><b>${esc(r.rail_id)}</b>${r.q1 ? '<small>Q1</small>' : ''}</td>
           <td data-field="Role">${roleNames(r) || 'orchestrator'}</td><td data-field="Payer">${addr(r.payer)}</td><td data-field="Operator">${addr(r.operator)}</td>
@@ -257,7 +264,7 @@ export function createInspector({root, state, show, onRead}) {
 
   // The toolbar stays in place while results change under it.
   function shell() {
-    root.innerHTML = heading('Rail inspector','Read any Filecoin Pay rail from mainnet and check who holds each role.') + toolbar() + '<div id="result"></div>';
+    root.innerHTML = heading('Rail inspector','Look up any Filecoin Pay rail or 0x wallet on mainnet RPC, check role bindings, and export a signed dispute.') + toolbar() + '<div id="result"></div>';
     $('#query').onsubmit = event => { event.preventDefault(); run($('#ask').value); };
     for (const node of root.querySelectorAll('.chips [data-ask]')) node.onclick = () => run(node.dataset.ask);
     for (const node of root.querySelectorAll('[data-rpc]')) node.onclick = () => { desk.endpoint = node.dataset.rpc; $('#endpoint').value = desk.endpoint; mark(); };
@@ -287,13 +294,17 @@ export function createInspector({root, state, show, onRead}) {
     else if (result.kind === 'missing') host.innerHTML = `<div class="empty"><h4>Rail ${esc(query)} was not found</h4><p>getRail reverts at epoch ${num(result.epoch)} and the Filecoin Pay API has no record of this ID.</p></div>`;
     else if (result.pinned) railView(result.pinned);
     else host.innerHTML = `<div class="empty"><h4>Mainnet did not answer</h4><p>${esc(result.message)}. Check the connection or choose the other endpoint.</p></div>`;
-    if (result?.kind === 'failed') say(`${result.message}. ${pinnedCase || result.pinned ? 'Showing the archived read from epoch ' + num(proof.pinned_epoch) + '.' : 'Nothing was changed.'}`,true);
+    if (result?.kind === 'failed') say(`${result.message}. ${pinnedCase || result.pinned ? 'Showing the baseline read from epoch ' + num(proof.pinned_epoch) + '.' : 'Nothing was changed.'}`,true);
     else if (result?.replaced) say(`${rpcName(result.replaced)} did not answer, so ${rpcName(result.endpoint)} was used.`);
     else if (result) say(`Read from ${rpcName(result.endpoint ?? desk.endpoint)} at epoch ${num(result.epoch ?? result.receipt.epoch)}.`);
     for (const node of host.querySelectorAll('[data-ask]')) node.onclick = () => run(node.dataset.ask);
     if (again && !$('#query').contains(document.activeElement)) $('#query-run').focus({preventScroll:true});
+    dots();
+  }
+  function dots() {
+    const query = desk.query, result = desk.results.get(query);
     if (isAddress(query)) { const ids = new Set([...(result?.rails ?? []).map(r => r.rail_id),...(result?.represented ?? [])]); state.dots(row => ids.has(row.rail_id),'Q1 payments on its rails'); }
     else state.dots(row => row.rail_id === query,q1().rails.some(r => r.rail_id === query) ? `Rail ${query} across the quarter` : `Rail ${query} is outside the Q1 ledger`);
   }
-  return {render, run, checkWallet};
+  return {render, run, checkWallet, refresh};
 }

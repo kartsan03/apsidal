@@ -1,4 +1,5 @@
-// Live reads from Filecoin mainnet. Nothing in this file runs until a visitor asks for it.
+// Live, read-only requests to Filecoin mainnet RPC and the payment indexers. The page calls syncLedger once on load.
+// Everything else runs when a visitor asks for it. ?offline=1 sets network.offline, and then nothing is sent.
 export const CHAIN = 314;
 export const PAY = '0x23b1e018f08bb982348b15a86ee926eebf7f4daa';
 export const SRA = '0x0339f205314c8210af7cb075d1a96d012e7896a9';
@@ -8,6 +9,7 @@ export const ZERO = '0x' + '0'.repeat(40);
 const INDEXER = 'https://fpvindexer.fidl.tech', RAILS = 'https://api.filecoin.io/v1/mainnet/rails';
 const INACTIVE = '0xd87df04d'; // RailInactiveOrSettled(uint256)
 const WAIT = 15000;
+export const network = {offline:false};
 
 export class SourceError extends Error {}
 export class ChainError extends Error {}
@@ -15,6 +17,7 @@ export const rpcName = url => RPCS.find(r => r.url === url)?.name ?? new URL(url
 export const utcOf = epoch => new Date((1598306400 + Number(epoch) * 30) * 1000).toISOString().replace('.000','');
 
 async function read(url,body) {
+  if (network.offline) throw new SourceError('Offline mode is on, so nothing was sent');
   const host = new URL(url).host;
   let response;
   try {
@@ -193,21 +196,28 @@ async function newPayments(from,to) {
   if (unique.size !== Number(first.pagination.totalCount)) throw new SourceError('The indexer moved while its pages were loading. Try again.');
   return [...unique.values()];
 }
+// These rows reach the page without a click, so their shape is checked before anything is drawn from them.
+const wellFormed = r => /^\d+$/.test(r.rail_id) && /^0x[0-9a-f]{64}$/.test(r.tx_hash) && Number.isSafeInteger(r.epoch) && Number.isSafeInteger(r.log_index) &&
+  [r.payer,r.payee,r.operator,r.token].every(a => /^0x[0-9a-f]{40}$/.test(a)) && [r.gross_base_units,r.network_fee_base_units].every(v => /^\d+$/.test(v));
 const six = (value,decimals) => decimals >= 6 ? BigInt(value) / 10n ** BigInt(decimals - 6) : BigInt(value) * 10n ** BigInt(6 - decimals);
 
 export async function syncLedger(pinned,url) {
   const last = pinned.quarter.end_epoch_exclusive - 1, stable = new Set(pinned.indexer.parameters.admittedStablecoins);
-  const [node,docs] = await Promise.all([withFallback(url,async u => ({head:await head(u)})),(async () => {
+  const [chain,index] = await Promise.allSettled([withFallback(url,async u => ({head:await head(u)})),(async () => {
     const status = await read(INDEXER + '/status'), upTo = Math.min(Number(status.indexedUpTo),last);
     const [volume,rows] = await Promise.all([read(INDEXER + '/volume/1'),newPayments(pinned.range.to_epoch + 1,upTo)]);
     if (Number(status.chainId) !== CHAIN) throw new ChainError('The indexer does not serve Filecoin mainnet');
     return {upTo, volume, rows};
   })()]);
+  if (chain.status === 'rejected') throw chain.reason;
+  if (index.status === 'rejected') throw Object.assign(index.reason,{part:'indexer'});
+  const node = chain.value, docs = index.value;
   const priced = docs.rows.filter(r => stable.has(r.tokenAddress.toLowerCase()));
   const added = priced.map(r => ({tx_hash:r.transactionHash.toLowerCase(), log_index:Number(r.logIndex), epoch:Number(r.epoch), rail_id:String(r.railId),
     payer:r.payer.toLowerCase(), payee:r.payee.toLowerCase(), operator:r.operator.toLowerCase(), token:r.tokenAddress.toLowerCase(), token_symbol:r.tokenSymbol,
     gross_base_units:String(six(r.totalAmountBaseUnits,r.tokenDecimals)), network_fee_base_units:String(six(r.networkFeeBaseUnits,r.tokenDecimals)),
     status:'indexer_live'})).sort((a,b) => a.epoch - b.epoch || a.log_index - b.log_index || a.tx_hash.localeCompare(b.tx_hash));
+  if (!added.every(wellFormed)) throw Object.assign(new SourceError('The indexer returned a malformed payment'),{part:'indexer'});
   const payments = [...pinned.payments,...added], rails = new Map();
   let gross = 0n;
   for (const row of payments) {
