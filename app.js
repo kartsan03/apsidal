@@ -1,8 +1,8 @@
 import {bundleDigest, compareMechanisms, recomputeQ1, verifyReceipt} from './verifyReceipt.mjs';
 import {bar, delayPlot, fil, fixed, gateScale, ledgerPlot, percent, railPlot, shareDots, stamp} from './charts.js';
 import {addressField, apsidalMonument, bench, blocks, ledgerStack, nodePath, paymentMatrix, receiptWave, vault} from './art.js';
-import {$, addr, button, calm, date, esc, grid, heading, isAddress, label, num, roll, save, short, time, toggle} from './ui.js';
-import {PAY, SELECTORS, SRA, syncLedger} from './rpc.js';
+import {$, addr, button, calm, esc, grid, heading, isAddress, label, num, roll, save, short, time, toggle} from './ui.js';
+import {network, PAY, rpcName, SELECTORS, SRA, syncLedger} from './rpc.js';
 import {createInspector, desk, parseQuery, split} from './inspector.js';
 import {seal, verifyDocument} from './receipts.js';
 import {onWallet, refreshBalance, startWallet, wallet} from './wallet.js';
@@ -25,13 +25,16 @@ function count(node, target, render) {
   };
   entry.frame = requestAnimationFrame(step);
 }
-let q1, live, rpc, bundle, phase, inspector, matrix, dotsFor = () => {};
+const params = new URLSearchParams(location.search), localApi = params.get('source') === 'api';
+network.offline = params.get('offline') === '1';
+let q1, live, rpc, bundle, phase, inspector, matrix, dotsFor = () => {}, repeatDots = () => {};
 let redraw = () => {};
 const book = () => live ?? q1;
 const dropped = {payers:new Set(), rails:new Set()};
-const lab = {scenario:'baseline', day:30, chart:'total'};
+const lab = {scenario:'S3_self_payment_wash', day:30, chart:'total', last:{attack:'S3_self_payment_wash', real:'baseline'}};
+const choose = id => { lab.scenario = id; lab.last[Object.hasOwn(phase.stress,id) ? 'attack' : 'real'] = id; };
 const pages = {q1:ledger, inspector:arg => openInspector(arg), mechanisms, verify:verifier};
-const titles = {q1:'Live ledger', inspector:'Rail inspector', mechanisms:'Mechanisms', verify:'Verify'};
+const titles = {q1:'Live Ledger', inspector:'Rail Inspector', mechanisms:'Reward Rules', verify:'Verify Receipt'};
 // #/case-2570 stays valid as an address for the archived case.
 function routeOf() {
   if (!location.hash.startsWith('#/')) return null;
@@ -47,7 +50,7 @@ function markNav(view) {
     if (current) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.title = open ? titles[view] + ' | Apsidal' : 'Apsidal — Filecoin Pay & SRA Verification';
+  document.title = open ? 'Apsidal — ' + titles[view] : 'Apsidal';
 }
 function render(view,arg = null) {
   markNav(view);
@@ -80,71 +83,107 @@ function showQuery(query) {
   inspector.render();
 }
 
-// Status line, RPC pill and the switch between the archived snapshot and mainnet.
-let syncing = false;
+// Status line, RPC pill and the switch between live mainnet and the verified Q1 baseline.
+// `outage` names the source that failed during the quiet first sync. A failed click reports its own problem instead.
+let syncing = false, attempt = 0, outage = '';
+function liveNote() {
+  const {added_count:added,head_epoch:head,range,quarter,matches_indexer_volume:matches} = live;
+  if (!matches) return 'Rows and indexer total differ. Refresh to check again';
+  const note = added ? `Synced to head (+${num(added)} new ${added === 1 ? 'payment' : 'payments'})` : 'Up to date with latest mainnet head';
+  // The indexer normally trails the head by minutes. Past two hours the line has to say so.
+  return Math.min(head,quarter.end_epoch_exclusive - 1) - range.to_epoch > 240 ? `${note}, payments indexed to epoch ${num(range.to_epoch)}` : note;
+}
 function paintFeed(problem = '') {
-  const api = new URLSearchParams(location.search).get('source') === 'api', now = book(), epoch = live ? live.head_epoch : rpc.pinned_epoch;
+  const epoch = num(live ? live.head_epoch : rpc.pinned_epoch), line = (name,note,at = true) => `<i></i><b>${name}</b> ${at ? `<b>EPOCH ${epoch}</b> ` : ''}<span>${esc(note)}</span>`;
   document.documentElement.toggleAttribute('data-live',Boolean(live));
-  $('#feed').innerHTML = problem ? `<i class="bad"></i>${esc(problem)}` : live ? `<i></i><b>LIVE RPC · EPOCH ${num(live.head_epoch)}</b><span>${live.added_count ? `${num(live.added_count)} payments since the snapshot` : 'No payments since the snapshot'}</span>` :
-    `<i></i><b>${api ? 'LOCAL API' : 'SNAPSHOT'} · ${date(now.captured_at).toUpperCase()}</b><span>4 of 4 digests match</span>`;
-  $('#sync').innerHTML = roll(syncing ? 'Reading mainnet' : live ? 'Sync again' : 'Sync live mainnet');
+  $('#feed').innerHTML = problem ? `<i class="bad"></i>${esc(problem)}` : live ? line('LIVE MAINNET 314',liveNote()) :
+    syncing ? line('CONNECTING TO MAINNET 314','Fetching latest epoch and new settlements…',false) :
+    line(localApi ? 'LOCAL API' : 'VERIFIED BASELINE',outage ? `Live ${outage} unavailable — showing SHA-256 verified Q1 baseline` : (network.offline ? 'Offline mode, ' : '') + '4 of 4 SHA-256 digests match');
+  $('#sync').innerHTML = roll(syncing ? 'Syncing…' : problem || outage ? 'Retry live sync' : 'Refresh live');
   $('#sync').disabled = syncing;
   $('#pinned').hidden = !live;
-  $('#bench-epoch').textContent = num(epoch);
-  $('#foot-epoch').textContent = num(epoch);
+  $('#bench-epoch').textContent = epoch;
+  $('#foot-epoch').textContent = epoch;
   paintPill();
 }
 // The pill names the newest epoch this page has read from mainnet, in the ledger or the inspector.
 function paintPill() {
-  const head = Math.max(live?.head_epoch ?? 0,desk.head), epoch = rpc.pinned_epoch;
+  const synced = live?.head_epoch ?? 0, head = Math.max(synced,desk.head), epoch = num(rpc.pinned_epoch);
   $('#rpc-pill').classList.toggle('on',head > 0);
-  $('#rpc-epoch').textContent = num(head || epoch);
-  $('#rpc-pill').title = head ? `Last mainnet read at epoch ${num(head)}` : `Archived snapshot at epoch ${num(epoch)}`;
+  $('#rpc-epoch').textContent = head ? num(head) : syncing ? 'Syncing…' : epoch;
+  $('#rpc-pill').title = !head ? syncing ? 'Connecting to Filecoin mainnet' : `Verified Q1 baseline at epoch ${epoch}${outage ? ` — live ${outage} unavailable` : ''}` :
+    head > synced ? `Last mainnet read at epoch ${num(head)} via ${rpcName(desk.via)}` : `Live Filecoin mainnet head at epoch ${num(head)} via ${rpcName(live.sources.rpc)}`;
 }
 function useLedger(next) {
   live = next;
   matrix.load(book().payments);
+  paintFacts();
   paintFeed();
-  render(root.dataset.view);
+  refreshView();
 }
-async function syncMainnet() {
+// New data can land while someone is typing, signing or filtering. Only the ledger is rebuilt, and focus, filters and open notes stay put.
+function refreshView() {
+  const view = root.dataset.view;
+  if (view === 'inspector') return inspector.refresh();
+  if (view !== 'q1') return repeatDots();
+  const at = document.activeElement, row = at.closest('tr[id]'), chart = at.dataset.chart, notes = root.querySelector('details').open;
+  const spot = !root.contains(at) || at === root ? null : at.id ? '#' + at.id : row ? `#${row.id} .${at.classList[1]}` : chart ? `[data-chart="${chart}"]` : null;
+  root.classList.remove('enter');
+  ledger();
+  root.querySelector('details').open = notes;
+  if (spot) $(spot)?.focus({preventScroll:true});
+}
+// The first sync starts by itself and fails quietly. It never sends a saved wallet address, so balances wait for a click.
+async function syncMainnet({auto = false} = {}) {
+  const ticket = ++attempt;
+  if (!auto) network.offline = false;
   syncing = true;
+  outage = '';
   paintFeed();
   let problem = '';
   try {
+    if (auto && navigator.onLine === false) throw new Error('This device is offline');
     const next = await syncLedger(q1,desk.endpoint);
+    if (ticket !== attempt) return;
     syncing = false;
     useLedger(next);
-    refreshBalance();
+    if (!auto) refreshBalance();
   } catch (error) {
+    if (ticket !== attempt) return;
     syncing = false;
-    problem = `${error.message}. ${live ? 'The last live read stays open.' : 'The snapshot stays open.'}`;
+    if (auto) outage = error.part ?? 'RPC';
+    else problem = `${error.message.replace(/\.$/,'')}. ${live ? 'The last live read stays open.' : 'The verified Q1 baseline stays open.'}`;
     paintFeed(problem);
   }
 }
+function showBaseline() {
+  attempt++;
+  syncing = false;
+  outage = '';
+  desk.head = 0;
+  useLedger(null);
+}
 
-// Every snapshot figure in the static page is filled from the data files, so a refresh never touches the markup.
+// Figures in the static page come from the open ledger. Payments added after the baseline are counted, never called verified.
 function paintFacts() {
-  const {payment_count:total,gross_base_units:gross} = q1.summary, cover = rpc.quarter_coverage, matched = cover.rpc_verified_count;
-  const open = cover.unmatched_count + rpc.retained_window.mismatched_count, large = q1.rails.find(r => r.rail_id === '3572');
-  const s3 = Object.entries(phase.stress).find(([id]) => id.startsWith('S3_'))[1].mechanisms, gain = id => fixed(s3[id].economics.marginal_reward_atto_fil,18,0);
+  const data = book(), {payment_count:count,gross_base_units:gross} = data.summary, total = q1.summary.payment_count, cover = rpc.quarter_coverage, matched = cover.rpc_verified_count;
+  const open = cover.unmatched_count + rpc.retained_window.mismatched_count, large = data.rails.find(r => r.rail_id === '3572'), sum = fixed(gross,6,2) + ' axlUSDC';
   const facts = {
-    totals:`${num(total)} archived Q1 payments · ${fixed(gross,6,2)} axlUSDC · ${num(open)} discrepancies`,
-    rail3572:`Rail 3572 · $${fixed(BigInt(large.gross_base_units) / 1000n,6,1)}K`,
-    stress:`Live ${num(total)}-payment reconciliation. Drop top payer ${short(q1.concentration.top_payer)} and test the $3,500 Q2 gate in real time.`,
-    rules:`Compare 4 candidate metrics on live Q1 and adversarial models. +${gain('raw_fpv')} FIL raw vs ${gain('bonded_quorum_hybrid')} FIL hybrid.`,
+    totals:live?.added_count ? `${num(count)} live Q1 payments — ${sum} — ${num(total)} verified, ${num(live.added_count)} new` : `${num(total)} verified Q1 payments — ${sum} — ${num(open)} discrepancies`,
+    rail3572:`Rail 3572 — $${fixed(BigInt(large.gross_base_units) / 1000n,6,1)}K`,
     proof:`GLIF logs matched ${num(matched)} listed payments at the pinned epoch. Filfox records matched the other ${num(total - matched)}.`,
     sources:`${num(matched)} GLIF + ${num(total - matched)} Filfox verified`,
   };
   for (const node of document.querySelectorAll('[data-fact]')) node.textContent = facts[node.dataset.fact];
+  // On a phone this line wraps between its parts, never inside one.
+  for (const node of document.querySelectorAll('.totals')) node.innerHTML = facts.totals.split(' — ').map(part => `<span>${esc(part)}</span>`).join(' — ');
 }
 
 async function start() {
-  const api = new URLSearchParams(location.search).get('source') === 'api';
   const sources = [['mainnet_q1_snapshot','q/1'],['rpc_verification_proof','rpc-proof'],
     ['case_2570_bundle','cases/2570'],['phase2_mechanisms','mechanisms']];
   [q1,rpc,bundle,phase] = await Promise.all(sources.map(async ([name,path]) => {
-    const response = await fetch(api ? './api/v1/' + path : './data/' + name + '.json');
+    const response = await fetch(localApi ? './api/v1/' + path : './data/' + name + '.json');
     if (!response.ok) throw new Error('Cannot load ' + name);
     const data = await response.json();
     if (await bundleDigest(data) !== data.digest.sha256) throw new Error('Digest mismatch in ' + name);
@@ -152,20 +191,21 @@ async function start() {
   }));
   if (phase.real_q1.source_sha256 !== q1.digest.sha256 || rpc.pinned_epoch !== q1.pinned_tipset.height ||
       bundle.pinned_epoch !== rpc.pinned_epoch || rpc.chain_id_from_rpc !== q1.chain_id) {
-    throw new Error('Inconsistent snapshot set');
+    throw new Error('Inconsistent baseline set');
   }
-  // The live reader must ask the same contracts, in the same way, as the archived proof.
+  // The live reader must ask the same contracts, in the same way, as the pinned proof.
   if (PAY !== rpc.contracts.filecoin_pay || SRA !== rpc.contracts.service_rewards_actor ||
-      Object.entries(SELECTORS).some(([name,selector]) => rpc.selectors[name] !== selector)) throw new Error('Contract set differs from the archived proof');
+      Object.entries(SELECTORS).some(([name,selector]) => rpc.selectors[name] !== selector)) throw new Error('Contract set differs from the pinned proof');
   const report = await verifyReceipt(bundle);
   if (!report.ok) throw new Error('Case bundle failed at ' + report.first_mismatch.path);
   paintFacts();
   const title = $('#matrix-title'), note = $('#matrix-note'), idle = {};
   matrix = paymentMatrix($('#payment-matrix'), q1.payments, row => {
     title.textContent = row ? fixed(row.gross_base_units,6,2) + ' axlUSDC' : idle.title;
-    note.textContent = row ? `Rail ${row.rail_id} · ${short(row.tx_hash)}` : idle.note;
+    note.textContent = row ? `Rail ${row.rail_id}, ${short(row.tx_hash)}` : idle.note;
   });
   dotsFor = (keep,line) => {
+    repeatDots = () => dotsFor(keep,line);
     const kept = book().payments.filter(keep), by = status => kept.filter(row => row.status === status).length;
     Object.assign(idle,{title:`${num(kept.length)} ${kept.length === 1 ? 'payment' : 'payments'}`, note:line});
     title.textContent = idle.title;
@@ -182,12 +222,14 @@ async function start() {
   onWallet(() => $('#check-wallet')?.setAttribute('aria-pressed',desk.query === wallet.address));
   startWallet();
   paintFeed();
-  $('#sync').onclick = syncMainnet;
-  $('#pinned').onclick = () => { desk.head = 0; useLedger(null); };
+  $('#sync').onclick = () => syncMainnet();
+  $('#pinned').onclick = showBaseline;
   vault($('#art-vault'), q1.payments.slice(-120).map(row => row.tx_hash.slice(2)));
   if (location.hash.startsWith('#/') && !routeOf()) history.replaceState(null,'','#/q1');
   const first = routeOf();
   render(first?.view ?? 'q1',first?.arg);
+  // The verified baseline is on screen. Live data follows unless the address asks for the local API or offline mode.
+  if (!localApi && !network.offline) syncMainnet({auto:true});
   if (first) { await document.fonts.ready; travel(false); }
   else if (location.hash === '#proof') $('#proof').scrollIntoView({behavior:'instant'});
   window.addEventListener('hashchange',() => {
@@ -198,7 +240,7 @@ async function start() {
   document.addEventListener('click',event => {
     const link = event.target.closest('a[href^="#/"]');
     if (!link || event.metaKey || event.ctrlKey) return;
-    if (link.dataset.act === 'rules') lab.scenario = Object.keys(phase.stress).find(id => id.startsWith('S3_'));
+    if (link.dataset.act === 'rules') choose('S3_self_payment_wash');
     if (link.hash === location.hash) { event.preventDefault(); open(routeOf(),true); }
   });
   $('#hero-query').onsubmit = event => {
@@ -218,8 +260,8 @@ function ledger() {
   const deadlines = ['Registration cutoff','Quarter closes','Posting closes','Finalization'];
   const milestones = q1.milestones.slice(1), day = utc => Math.round((Date.parse(utc) - Date.parse(milestones[0].utc)) / 864e5);
   const span = day(milestones.at(-1).utc);
-  root.innerHTML = heading('Live ledger',live ? `Q1 on Filecoin mainnet up to ${time(data.range.to_utc)}. ${data.matches_indexer_volume ? 'Every row adds up to the indexer total.' : 'Rows and indexer total differ. Sync again.'}` : `Q1 on Filecoin mainnet, archived at ${time(data.range.to_utc)}.`,
-    live ? button('live-json','Ledger JSON') : `<a class="btn line" href="./data/mainnet_q1_snapshot.json" download="mainnet_q1_snapshot.json">${roll('Snapshot JSON')}</a><a class="btn line" href="./data/rpc_verification_proof.json" download="rpc_verification_proof.json">${roll('RPC proof JSON')}</a>`) + `
+  root.innerHTML = heading('Live ledger','Toggle off any payer or rail below to see how total volume and the $3,500 Q2 bar move in real time.',
+    live ? button('live-json','Ledger JSON') : `<a class="btn line" href="./data/mainnet_q1_snapshot.json" download="mainnet_q1_snapshot.json">${roll('Baseline JSON')}</a><a class="btn line" href="./data/rpc_verification_proof.json" download="rpc_verification_proof.json">${roll('RPC proof JSON')}</a>`) + `
     <div class="kpi">
       <section class="kpi-main" aria-labelledby="gross-label">
         <div class="label"><h4 id="gross-label">Gross volume, axlUSDC</h4><span id="count"></span></div>
@@ -235,8 +277,8 @@ function ledger() {
     </div>
     <div class="controls" role="group" aria-label="Volume filters">
       <button type="button" id="all-q1" aria-pressed="true">All Q1</button>
-      <button type="button" id="exclude-top" aria-pressed="false">Exclude top payer</button>
-      <button type="button" id="exclude-overlap" aria-pressed="false">Exclude overlap</button>
+      <button type="button" id="exclude-top" aria-pressed="false">Hide top payer</button>
+      <button type="button" id="exclude-overlap" aria-pressed="false">Hide self-paid</button>
       <button type="button" id="reset">Reset</button>
       <p id="filter-note"></p>
     </div>
@@ -261,10 +303,11 @@ function ledger() {
       </section>
     </div>
     <details class="more"><summary>Sources and limits</summary><div>
-      <p>Switch off a payer to remove all of its rails. The model tests Q1 volume against the $3,500 target. The first gate check follows Q2. Address overlap alone cannot establish ownership.</p>
+      <p>${live ? `Payments run to ${time(data.range.to_utc)}. ${data.matches_indexer_volume ? 'Every row adds up to the indexer total.' : 'Rows and indexer total differ.'}` : `The verified Q1 baseline ends at ${time(data.range.to_utc)}.`} Hiding a payer removes all of its rails. Self-paid means payer and operator are the same address, which alone cannot establish ownership.</p>
+      <p>The model tests Q1 volume against the $3,500 target. The first gate check follows Q2.</p>
       ${live ? `<p>${num(live.added_count)} payments after epoch ${num(live.pinned_to_epoch)} come from the FPV indexer. They have not been matched with node logs in this browser.${live.unpriced_count ? ` ${num(live.unpriced_count)} payments in other tokens need a price and are left out.` : ''}</p>` : ''}
-      <p>GLIF confirmed ${rpc.quarter_coverage.rpc_verified_count} of the ${q1.summary.payment_count} archived payments. Filfox matched the remaining ${q1.summary.payment_count-rpc.quarter_coverage.rpc_verified_count} listed payments outside RPC coverage. An explorer check cannot detect an omitted payment.</p>
-      <p>The RPC calls use the binding at epoch ${num(rpc.pinned_epoch)}. Chain head was ${num(rpc.head_epoch)}. The snapshot contains no inclusion proofs.</p></div>
+      <p>GLIF confirmed ${rpc.quarter_coverage.rpc_verified_count} of the ${q1.summary.payment_count} baseline payments. Filfox matched the remaining ${q1.summary.payment_count-rpc.quarter_coverage.rpc_verified_count} listed payments outside RPC coverage. An explorer check cannot detect an omitted payment.</p>
+      <p>The RPC calls use the binding at epoch ${num(rpc.pinned_epoch)}. Chain head was ${num(rpc.head_epoch)}. The baseline contains no inclusion proofs.</p></div>
     </details>`;
   const flip = (set,key) => set.has(key) ? set.delete(key) : set.add(key);
   const rows = data.rails.map(r => {
@@ -326,19 +369,21 @@ function ledger() {
 }
 
 function mechanisms() {
-  const live = {baseline:['Live','All Q1 payments'],drop_top_payer:['Drop top','Q1 without the top payer'],
-    drop_self_overlap_rails:['Drop overlap','Q1 without payer and operator overlap'],drop_rail_2570:['Drop 2570','Q1 without rail 2570'],
-    operator_counterfactual:['Split operators','Each operator treated as a separate orchestrator']};
-  const tests = {S1:'Healthy',S2:'Whale',S3:'Self-pay',S4:'25-wallet',S5:'Delay',S6:'Newcomer'};
+  const sets = {
+    attack:['Attack simulations',Object.fromEntries(Object.keys(phase.stress).map((id,i) => [id,['Healthy network','Single whale','Self-pay loop','25 fake wallets','Delayed data','New entrant'][i]]))],
+    real:['Real mainnet filters',{baseline:'All Q1 payments', drop_top_payer:'No top payer', drop_self_overlap_rails:'No self-paid', drop_rail_2570:'No rail 2570', operator_counterfactual:'Split operators'}],
+  };
+  const realTitles = {baseline:'All Q1 payments', drop_top_payer:'Q1 without the top payer', drop_self_overlap_rails:'Q1 without self-paid rails', drop_rail_2570:'Q1 without rail 2570',
+    operator_counterfactual:'Each operator as its own orchestrator'};
   const rules = {raw_fpv:['Raw FPV','Counts current volume'],retention_capped_fpv:['Retention capped','Caps new volume per orchestrator'],
     concave_payer_cap:['Concave payer cap','Square root after a payer cap'],bonded_quorum_hybrid:['Bonded quorum hybrid','Bond, quorum and fee multiple']};
   const model = Object.values(phase.stress).find(s => s.days), p = phase.parameters;
-  const pill = (id,code,name) => `<button type="button" data-scenario="${esc(id)}" aria-pressed="false"><b>${code}</b> ${name}</button>`;
-  root.innerHTML = heading('Phase 2 mechanisms',`Four candidate share rules on the archived Q1 payments, epoch ${num(rpc.pinned_epoch)}.`,
-    `<a class="btn line" href="./data/phase2_mechanisms.json" download="phase2_mechanisms.json">${roll('Mechanisms JSON')}</a>`) + `
+  root.innerHTML = heading('Reward rules','Pick an attack simulation or a real mainnet filter to see how four candidate formulas split rewards and block wash trading.',
+    `<a class="btn line" href="./data/phase2_mechanisms.json" download="phase2_mechanisms.json">${roll('Rules JSON')}</a>`) + `
     <div class="scenarios">
-      <div role="group" aria-label="Q1 mainnet scenarios">${Object.entries(live).map(([id,[name]]) => pill(id,'Q1',name)).join('')}</div>
-      <div role="group" aria-label="Stress tests">${Object.keys(phase.stress).map(id => pill(id,id.slice(0,2),tests[id.slice(0,2)])).join('')}</div>
+      <div class="scenario-mode" role="group" aria-labelledby="mode-label"><p id="mode-label">Scenario type</p>${Object.entries(sets).map(([mode,[name,list]]) =>
+        `<button type="button" data-mode="${mode}" aria-pressed="false">${name} (${Object.keys(list).length})</button>`).join('')}</div>
+      <div class="scenario-set" id="scenario-set" role="group"></div>
     </div>
     <div class="scenario-note"><h4 id="scenario-title"></h4><p id="rule-note"></p></div>
     <div class="rules" id="matrix"></div>
@@ -356,7 +401,7 @@ function mechanisms() {
       </section>
     </div>
     <details class="more"><summary>Rule parameters and payout assumptions</summary><div>
-      <p>S5 omits a settled $${fixed(model.omitted_base_units,6,0)} payment. Immediate recomputation locks in incomplete shares for the quarter. Raw FPV counts current volume. Retention caps new volume at $${fixed(p.newcomer_cap,6,0)} per orchestrator.</p>
+      <p>The delayed data test omits a settled $${fixed(model.omitted_base_units,6,0)} payment. Immediate recomputation locks in incomplete shares for the quarter. Raw FPV counts current volume. Retention caps new volume at $${fixed(p.newcomer_cap,6,0)} per orchestrator.</p>
       <p>The concave rule sums square roots after a $${fixed(p.payer_cap,6,0)} cap per payer. Overlap without accepted evidence receives ${fixed(p.overlap_credit_bps,2,0)}% credit.</p>
       <p>The hybrid requires a $${fixed(p.min_bond,6,0)} bond and ${p.quorum} matching reports out of three. Credit stops at ${p.fee_multiple} times fees and excludes overlap without evidence.</p>
       <p>The model holds the measured daily mint rate constant over ${num(phase.payout_model.epochs)} epochs. The service pool totals ${fixed(phase.payout_model.pool_atto_fil,18,2)} FIL.</p></div>
@@ -365,7 +410,15 @@ function mechanisms() {
     const scenario = lab.scenario;
     const {mechanisms:results,orchestrators} = compareMechanisms(phase,{scenario});
     const single = orchestrators.length===1, source = phase.stress[scenario], econ = source?.mechanisms;
-    for (const node of root.querySelectorAll('[data-scenario]')) node.setAttribute('aria-pressed',node.dataset.scenario === scenario);
+    const mode = source ? 'attack' : 'real', set = $('#scenario-set');
+    if (set.dataset.set !== mode) {
+      set.dataset.set = mode;
+      set.setAttribute('aria-label',sets[mode][0]);
+      set.innerHTML = Object.entries(sets[mode][1]).map(([id,name]) => `<button type="button" data-scenario="${esc(id)}">${name}</button>`).join('');
+      for (const node of set.children) node.onclick = () => { choose(node.dataset.scenario); updateRules(); };
+    }
+    for (const node of root.querySelectorAll('[data-mode]')) node.setAttribute('aria-pressed',node.dataset.mode === mode);
+    for (const node of set.children) node.setAttribute('aria-pressed',node.dataset.scenario === scenario);
     const holders = orchestrators.map(name => name.replace(/^operator:/,''));
     $('#matrix').innerHTML = Object.entries(results).map(([id,r]) => {
       const money = econ?.[id]?.economics, best = r.shares_e18.reduce((a,x,i) => BigInt(x) > BigInt(r.shares_e18[a]) ? i : a,0);
@@ -388,15 +441,27 @@ function mechanisms() {
           <div><dt>${second[0]}</dt><dd class="${second[2] ?? ''}">${esc(second[1])}</dd></div>
           <div><dt>Credit (USD)</dt><dd>${fixed(r.credited_total_base_units,6,2)}</dd></div></dl></section>`;
     }).join('');
-    let note;
-    if (single) note = 'Q1 has one registered orchestrator. Each positive score receives the entire pool.';
-    else if (!source) note = 'This model treats each operator as a separate orchestrator. Q1 has only one registration.';
-    else if (source.days) note = 'Synthetic participants. Two evaluators restore the missing payment under the hybrid rule.';
-    else if (scenario.startsWith('S2_')) {
-      const largest = source.flows.reduce((v,r) => BigInt(r.current_base_units) > v ? BigInt(r.current_base_units) : v,0n);
-      note = 'Synthetic participants. One new payer supplies $' + fixed(largest,6,0) + ' of $' + fixed(results.raw_fpv.credited_total_base_units,6,0) + ' in volume.';
-    } else note = 'Synthetic participants. ' + source.notes[0];
-    $('#scenario-title').textContent = source ? source.title : live[scenario][1];
+    // Plain notes. Every number in them is read from the results above.
+    const share = (id,i = 0) => percent(results[id].shares_e18[i]), gain = id => '+' + fixed(econ[id].economics.marginal_reward_atto_fil,18,0) + ' FIL', usd = value => '$' + fixed(value,6,0);
+    const notes = {
+      S1:() => 'Every payer comes back with the same volume, so three of the four rules agree on the split.',
+      S2:() => `One new payer brings ${usd(source.flows.reduce((v,r) => BigInt(r.current_base_units) > v ? BigInt(r.current_base_units) : v,0n))} of ${usd(results.raw_fpv.credited_total_base_units)}. Its orchestrator gets ${share('raw_fpv')} of rewards on raw volume and ${share('retention_capped_fpv')} under the retention cap.`,
+      S3:() => `One operator pays its own rail and loses only the 0.5% fee. Raw volume rewards that loop with ${gain('raw_fpv')}. The bonded rule adds nothing.`,
+      S4:() => `The same loop now runs through 25 addresses, so no payer matches its operator. All four rules still pay for it, and the bonded rule adds ${gain('bonded_quorum_hybrid')}.`,
+      S5:() => `One indexer misses a settled ${usd(source.omitted_base_units)} payment. Under the bonded rule, two other evaluators put it back.`,
+      S6:() => `A new orchestrator arrives with eight real payers. Raw volume gives it ${share('raw_fpv',2)} of rewards, the retention cap ${share('retention_capped_fpv',2)} in its first quarter.`,
+    };
+    const filterNote = () => {
+      const {excluded_count:out,payment_count:left,gross_base_units:gross,excludes} = phase.real_q1.scenarios[scenario], met = Object.values(results).filter(r => r.credited_would_meet_q2_gate).length;
+      const what = {baseline:() => `All ${num(left)} payments count, worth ${usd(gross)}.`, drop_top_payer:() => `The top payer made ${num(out)} payments. The other ${num(left)} are worth ${usd(gross)}.`,
+        drop_self_overlap_rails:() => `Payer and operator are the same address on rails ${excludes.rails.join(' and ')}. The other rails are worth ${usd(gross)}.`,
+        drop_rail_2570:() => `Rail 2570 holds ${num(out)} payments. The other rails are worth ${usd(gross)}.`}[scenario]();
+      return `${what} ${met === 4 ? 'All four rules' : met ? `${met} of 4 rules` : 'No rule'} would meet the $3,500 Q2 target. Q1 has one registered orchestrator, which takes the whole pool.`;
+    };
+    const note = source ? notes[scenario.slice(0,2)]() + ' Simulated network.' :
+      (single ? filterNote() : 'A model only. Q1 has a single registered orchestrator, and here each operator competes for the pool.') +
+      ` Runs on the verified Q1 baseline, epoch ${num(rpc.pinned_epoch)}.`;
+    $('#scenario-title').textContent = source ? source.title : realTitles[scenario];
     $('#rule-note').textContent = note;
   }
   const slider = $('#days');
@@ -414,11 +479,11 @@ function mechanisms() {
     redraw = () => delayPlot($('#delay-plot'),model.days,delay,day => { if (day !== lab.day) { lab.day = day; updateDelay(); } });
     redraw();
   }
-  for (const node of root.querySelectorAll('[data-scenario]')) node.onclick = () => { lab.scenario = node.dataset.scenario; updateRules(); };
+  for (const node of root.querySelectorAll('[data-mode]')) node.onclick = () => { choose(lab.last[node.dataset.mode]); updateRules(); };
   slider.oninput = () => { lab.day = slider.valueAsNumber; updateDelay(); };
   updateRules();
   updateDelay();
-  dotsFor(row => row.status !== 'indexer_live','Input to every Q1 scenario');
+  dotsFor(row => row.status !== 'indexer_live','Input to the real mainnet filters');
 }
 
 function verifier() {
@@ -427,7 +492,7 @@ function verifier() {
     ['Role mismatch simulation','Operator swapped for the payee'],
     ['Missing payment simulation','One transaction removed'],
   ];
-  root.innerHTML = heading('Receipt verifier','Runs in this browser. Your file is never uploaded.',button('download-report','Save receipt')) + `
+  root.innerHTML = heading('Verify receipt','Paste or drop any Apsidal JSON bundle to recompute its SHA-256 checksum locally — your file never leaves this browser.',button('download-report','Save receipt')) + `
     <div class="verify">
       <section class="intake">
         <div class="presets" role="group" aria-label="Presets">${presets.map(([name,detail],i)=>`<button type="button" data-index="${i}" aria-pressed="false">
@@ -535,7 +600,7 @@ function reportHtml(report,value,signature) {
   const digest = (name,v,other,id) => `<div><h5>${name}</h5><div ${id}>${hex(v) ? grid(v,hex(other)?other:undefined,true) : esc(v ?? 'Unavailable')}</div></div>`;
   return `${ok ? `<div class="spotlight clear" role="status"><h4>Checksum verified</h4><p class="path">0 mismatches</p>
       <p>${report.live ? `The raw RPC answers decode to every role and binding in this rail ${esc(value.rail_id)} receipt.` : `${stats.payments} payments, their row digests and every total agree with the bundle.`}</p></div>` :
-    `<div class="spotlight" role="alert"><h4>Verification failed · First mismatch</h4><p class="path">${esc(diff.path)}</p>
+    `<div class="spotlight" role="alert"><h4>Verification failed. First mismatch:</h4><p class="path">${esc(diff.path)}</p>
       <p>${esc(diff.reason)}</p><div class="sides">${side('Expected',diff.expected,diff.actual)}${side('Found',diff.actual,diff.expected)}</div></div>`}
     ${signature ? `<div class="seal ${signature.ok ? 'ok' : 'broken'}"><h4>${signature.ok ? 'Signature verified' : 'Signature not verified'}</h4><p>${signature.ok ? 'Signed by' : 'Claims signer'} <code>${esc(signature.signer ?? 'missing')}</code> ${esc(signature.signedAt ?? '')}</p>
       <ul>${signature.checks.map(c => `<li class="state ${c.ok ? 'pass' : 'fail'}">${esc(c.name)}</li>`).join('')}</ul></div>` : ''}
@@ -577,6 +642,7 @@ function legalDialog() {
 }
 
 // Page furniture and artwork start before the data arrives.
+if (localApi || network.offline) $('#rpc-epoch').textContent = '…';
 legalDialog();
 apsidalMonument($('#art-footer'));
 receiptWave($('#wave'));
@@ -596,8 +662,9 @@ stuck();
 $('.skip').onclick = event => { event.preventDefault(); travel(false); root.focus({preventScroll:true}); };
 
 start().catch(error => {
-  $('#feed').textContent = 'Snapshot unavailable';
+  $('#feed').textContent = 'Baseline files unavailable';
+  $('#rpc-epoch').textContent = 'Unavailable';
   $('#sync').disabled = true;
-  root.innerHTML = `<div class="spotlight" role="alert"><h3>Snapshot unavailable</h3><p>${esc(error.message)}</p>
+  root.innerHTML = `<div class="spotlight" role="alert"><h3>Baseline files unavailable</h3><p>${esc(error.message)}</p>
     <p>Serve the complete web directory over HTTP and reload.</p></div>`;
 });

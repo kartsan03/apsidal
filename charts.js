@@ -120,7 +120,7 @@ export function ledgerPlot(host,snapshot,shares) {
   const mark = largestDay(points,total);
   let pin = '';
   if (mark) {
-    const day = stamp(utcOf(mark.epoch)).toUpperCase(), sum = '+$' + fixed(mark.sum / 1000n,6,1) + 'K', lines = phone ? [`${day} · ${sum}`,`RAIL ${mark.rail}`] : [`${day} · RAIL ${mark.rail} · ${sum}`];
+    const day = stamp(utcOf(mark.epoch)).toUpperCase(), sum = '+$' + fixed(mark.sum / 1000n,6,1) + 'K', lines = phone ? [`${sum} ON ${day}`,`RAIL ${mark.rail}`] : [`RAIL ${mark.rail} ${sum} ON ${day}`];
     const box = Math.round(Math.max(...lines.map(l => monoWidth(l))) + 20), tall = lines.length * 15 + 9, px = x(mark.epoch), py = y(mark.value), edge = Math.round(px - 30);
     const top = Math.round(Math.max(roof + 2,py - tall / 2));
     pin = `<g class="callout"><path class="stem" d="M${edge} ${crisp(py)}H${px - 5}"/><rect x="${edge - box}" y="${top}" width="${box}" height="${tall}"/>
@@ -221,7 +221,7 @@ export function delayPlot(host,days,delay,pick) {
   const near = (field,above) => { const flip = x(day) > right - 64, px = x(day) + (above ? -10 : 10) * (flip && !above ? -1 : 1);
     return `<text class="value" x="${px}" y="${Math.min(floor - 8,y(delay[field]) + (above ? -11 : 19))}" text-anchor="${above ? (x(day) < left + 52 ? 'start' : 'end') : flip ? 'end' : 'start'}">${k(delay[field])}</text>`; };
   const tag = 'DAY ' + day, size = Math.round(monoWidth(tag) + 14), tagAt = Math.round(Math.max(left,Math.min(right - size,x(day) - size / 2)));
-  const flag = cross ? `DAY ${cross} · BREAKEVEN` : '', wide = Math.round(monoWidth(flag) + 20);
+  const flag = cross ? `BREAKEVEN DAY ${cross}` : '', wide = Math.round(monoWidth(flag) + 20);
   host.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Cumulative misallocated FIL over 90 days. ${cross ? `Holding previous shares reaches immediate recomputation on day ${cross}` : 'No crossing in 90 days'}">
     <polygon class="saving" points="${ribbon(before)}"/><polygon class="penalty" points="${ribbon(later)}"/>
     ${[1,2,3,4,5].map(i => `<path class="hair" d="M${left} ${crisp(y(tick * BigInt(i)))}H${right}"/>`).join('')}

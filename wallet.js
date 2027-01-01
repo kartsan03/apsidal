@@ -219,7 +219,7 @@ wallet.sign = async text => {
 };
 
 export const fil = wei => fixed(wei,18,BigInt(wei) >= 10n ** 21n ? 0 : 2) + ' FIL';
-const tag = () => (wallet.mode === 'watch' ? 'WATCH · ' : '') + short(wallet.address) + (wallet.chainId === null || wallet.mode === 'watch' ? '' : ' · ' + wallet.chainId);
+const tag = () => (wallet.mode === 'watch' ? 'WATCH ' : '') + short(wallet.address) + (wallet.chainId === null || wallet.mode === 'watch' ? '' : ' / ' + wallet.chainId);
 
 export function openWallet(then = null) {
   after = then;
