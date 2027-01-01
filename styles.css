@@ -614,30 +614,28 @@ dialog .wide { display: flex; width: calc(100% - 48px); margin: 16px 24px 0; hei
 .card li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--red); }
 
 /* Footer */
-.foot { --edge: max(var(--pad), min(7vw, (100vw - 1100px) / 2)); --muted: #A6A39A; background: var(--ink); color: var(--bone); }
+/* One dark field. The canvas runs behind every band and art.js places the wordmark inside .foot-monument. */
+.foot { --edge: max(var(--pad), min(7vw, (100vw - 1100px) / 2)); --muted: #ACA9A0; --lit: #FF7F54; position: relative; isolation: isolate; background: var(--ink); color: var(--bone); }
+#art-footer { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.foot-directory, .foot-bottom { position: relative; z-index: 1; }
+.foot-monument { height: clamp(150px, calc(13vw + 99px), 300px); }
 .foot-directory { padding: 54px var(--edge) 50px; display: grid; grid-template-columns: minmax(240px, 1.45fr) repeat(4, minmax(0, 1fr)); gap: 2.8vw; }
 .foot .brand { gap: 10px; font-size: 27px; letter-spacing: -.045em; line-height: 1.1; }
 .foot .brand svg { width: 31px; height: 27px; }
 .foot-identity p { margin: 16px 0 18px; max-width: 325px; font-size: 14px; line-height: 1.48; color: var(--muted); text-wrap: balance; hyphens: none; }
-.foot-status { width: fit-content; padding: 6px 9px; border: 1px solid #2A2A27; border-radius: 3px; background: #1A1A18; font: 450 10.5px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
+.foot-status { display: flex; gap: 14px; width: fit-content; padding: 6px 9px; border: 1px solid #2A2A27; border-radius: 3px; background: #1A1A18; font: 450 10.5px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
 #foot-epoch { color: var(--bone); }
 [data-live] #foot-epoch { color: #FCEBD2; }
 .foot-directory h2 { color: var(--muted); text-transform: uppercase; font: 500 11.5px/1.4 var(--mono); letter-spacing: .1em; margin: 5px 0 10px; }
 .foot nav :is(a, button) { display: flex; align-items: center; width: fit-content; text-align: left; min-height: 34px; line-height: 1.3; letter-spacing: -.012em; scroll-margin-top: calc(var(--bar) + 10px); transition: color .18s; }
 .foot-directory a[target]::after { content: "↗" / ""; margin-left: 7px; color: var(--muted); font: 400 14px/1 var(--sans); transition: transform .18s, color .18s; }
-.foot nav :is(a, button):is(:hover, :focus-visible), .foot a[aria-current] { color: var(--red); }
+.foot nav :is(a, button):is(:hover, :focus-visible), .foot a[aria-current] { color: var(--lit); }
 .foot-directory a[target]:is(:hover, :focus-visible)::after { transform: translate(2px,-2px); color: inherit; }
-.foot-art { border-block: 1px solid #242421; }
-#art-footer { width: 100%; height: clamp(150px, calc(13vw + 99px), 300px); }
 .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--edge); gap: 16px; font-size: 13px; color: var(--muted); }
-.foot-bottom p:nth-child(2) { font: 400 11.5px/1.5 var(--mono); }
+.foot-meta { display: flex; gap: 18px; white-space: nowrap; }
 .foot-bottom nav { display: flex; align-items: center; gap: 22px; color: var(--bone); }
-.foot-bottom nav :is(a, button) { min-width: 44px; min-height: 44px; }
+.foot-bottom nav :is(a, button) { justify-content: center; min-width: 44px; min-height: 44px; }
 .foot-bottom a { margin-left: 12px; gap: 6px; white-space: nowrap; }
-@media (min-width: 1101px) {
-  .foot-bottom p:first-child, .foot-bottom nav { flex: 1; }
-  .foot-bottom nav { justify-content: flex-end; }
-}
 @media (min-width: 961px) and (max-width: 1360px) {
   .foot-status { padding-inline: 6px; letter-spacing: -.05em; font-size: 10px; }
 }
@@ -692,7 +690,9 @@ dialog .wide { display: flex; width: calc(100% - 48px); margin: 16px 24px 0; hei
   .foot-identity p { margin: 12px 0; max-width: 470px; }
   .foot-directory h2 { margin: 0 0 6px; }
   .foot-directory nav :is(a, button) { min-height: 44px; }
-  .foot-bottom { flex-wrap: wrap; gap: 4px 20px; padding-block: 19px 10px; }
+}
+@media (max-width: 680px) {
+  .foot-bottom { flex-direction: column; align-items: flex-start; gap: 3px; padding-block: 15px 7px; }
   .foot-bottom nav { width: 100%; }
   .foot-bottom a { margin-left: auto; }
 }
@@ -843,9 +843,7 @@ dialog .wide { display: flex; width: calc(100% - 48px); margin: 16px 24px 0; hei
   .foot-directory h2 { font-size: 11px; margin-bottom: 2px; }
   .foot-directory nav :is(a, button) { width: 100%; min-height: clamp(36px, calc(12svh - 65px), 44px); }
   .foot-directory a[target]::after { margin-left: 4px; font-size: 12px; }
-  .foot-bottom { flex-direction: column; align-items: flex-start; gap: 3px; padding-block: 15px 7px; }
   .foot-bottom nav { gap: 20px; }
-  .foot-bottom p:nth-child(2) { font-size: 11px; }
   h1 { font-size: 40px; }
   h1 br { display: none; }
   h1, .sub { padding: 0 20px; text-wrap: balance; }

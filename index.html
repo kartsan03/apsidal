@@ -136,6 +136,7 @@
   </main>
 
   <footer class="foot">
+    <canvas id="art-footer" aria-hidden="true"></canvas>
     <div class="foot-directory">
       <div class="foot-identity">
         <div class="brand">
@@ -143,7 +144,7 @@
           <span>Apsidal</span>
         </div>
         <p>Independent Filecoin Pay and Service Rewards Actor verification. Read-only mainnet inspection and off-chain EIP-191 attestations.</p>
-        <div class="foot-status">MAINNET 314 · EPOCH <span id="foot-epoch">6,682,346</span> · APACHE-2.0</div>
+        <div class="foot-status"><span>MAINNET 314</span><span>EPOCH <span id="foot-epoch">6,682,346</span></span><span>APACHE-2.0</span></div>
       </div>
       <nav aria-labelledby="foot-explorer">
         <h2 id="foot-explorer">Explorer</h2>
@@ -174,13 +175,9 @@
         <button type="button" data-legal="sources">Data Sources</button>
       </nav>
     </div>
-    <div class="foot-art">
-      <canvas id="art-footer" aria-hidden="true"></canvas>
-      <span class="sr-only">Apsidal</span>
-    </div>
+    <div class="foot-monument"><span class="sr-only">Apsidal</span></div>
     <div class="foot-bottom">
-      <p>© 2027 Apsidal · Apache-2.0</p>
-      <p>Read-only · Zero telemetry · Chain ID 314</p>
+      <div class="foot-meta"><span>© 2027 Apsidal</span><span>Apache-2.0</span></div>
       <nav aria-label="Legal and page navigation">
         <button type="button" data-legal="privacy">Privacy</button>
         <button type="button" data-legal="terms">Terms</button>
@@ -193,7 +190,7 @@
   <dialog id="legal-dialog" aria-labelledby="legal-title">
     <header>
       <div>
-        <p class="legal-kicker">Apsidal · Trust &amp; Legal</p>
+        <p class="legal-kicker">Apsidal Trust &amp; Legal</p>
         <h2 id="legal-title"></h2>
       </div>
       <button type="button" id="legal-close" aria-label="Close" autofocus>×</button>
