@@ -327,7 +327,8 @@ svg .value { font-size: 12.5px; font-weight: 600; fill: var(--ink); paint-order:
 .mismatch { background: var(--red); color: #fff; }
 .mismatch .label, .mismatch h4, .mismatch .foot-note { color: #fff; }
 .mismatch .foot-note { border-color: #ffffff59; }
-.mismatch .grid { color: #ffffffc4; }
+.mismatch .grid { color: #fff; }
+.mismatch .grid i { background: #ffffff14; border: 1px solid #ffffff52; }
 .mismatch .grid b { background: #fff; color: #C23A0E; }
 .binding { display: flex; background: var(--ink); color: #fff; font-size: 13.5px; }
 .binding p { display: flex; align-items: center; gap: 14px; padding: 15px 24px; min-width: 0; white-space: nowrap; }
@@ -405,6 +406,7 @@ svg .value { font-size: 12.5px; font-weight: 600; fill: var(--ink); paint-order:
 .diff h5 { margin-bottom: 7px; font-size: 12.5px; color: var(--body); }
 .diff p { grid-column: 1 / -1; font-size: 13.5px; font-weight: 500; }
 .diff .grid { font-size: clamp(11.5px, 1.1cqw, 13px); gap: 4px 7px; }
+.diff.off .grid i { border: 1px solid rgba(201, 52, 20, .25); }
 .diff.off .grid b { background: var(--red); color: #fff; }
 .terms { margin: 16px 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
 .terms div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
@@ -527,8 +529,10 @@ textarea:focus { outline: 2px solid var(--red); outline-offset: -1px; }
 .spotlight .path { margin: 14px 0 8px; font: 600 clamp(24px, 3.4cqw, 38px)/1.1 var(--mono); letter-spacing: -.05em; overflow-wrap: anywhere; }
 .spotlight .path + p { font-size: 15px; }
 .spotlight .sides { margin-top: 20px; padding-top: 18px; border-top: 1px solid #ffffff59; }
-.spotlight .grid { color: #ffffffc4; font-size: clamp(12.5px, 1.3cqw, 15px); gap: 5px 9px; }
+.spotlight .grid { color: #fff; font-size: clamp(12.5px, 1.3cqw, 15px); gap: 5px 9px; }
+.spotlight .grid i { background: #ffffff14; border: 1px solid #ffffff52; }
 .spotlight .grid b { background: #fff; color: #C23A0E; }
+.spotlight .diff-note { margin-top: 12px; font-size: 12.5px; color: #ffffffcc; }
 .spotlight.clear { background: var(--pass-bg); color: var(--pass); border-bottom: 1px solid var(--ink); }
 .spotlight.clear .path { font: 600 38px/1.1 var(--sans); letter-spacing: -.04em; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -538,6 +542,7 @@ textarea:focus { outline: 2px solid var(--red); outline-offset: -1px; }
 .digests { padding: 18px 28px 20px; border-bottom: 1px solid var(--ink); }
 .digests .sides { margin-top: 12px; }
 .digests h5 { color: var(--body); }
+.digests .grid:has(b) i { border: 1px solid #D8D5CA; }
 .digests .grid b { background: var(--fail-bg); color: var(--fail); }
 .fields th { padding: 12px 12px 8px 0; }
 .fields td { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; font-variant-numeric: tabular-nums; }

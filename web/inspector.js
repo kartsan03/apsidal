@@ -183,7 +183,7 @@ export function createInspector({root, state, show, onRead}) {
         ${label(d.ref === 'main' ? 'main PR #' + bundle.correction.number : 'launch (archived)')}
         <p class="verdict">${off ? 'Lists the payee' : 'Matches operator'} <code>${short(d.declared_operator)}</code></p>
         ${grid(d.declared_operator,operator)}
-        <p class="foot-note"><span>Commit ${esc(d.commit.slice(0,12))}</span><span>${off ? off + ' of 40 characters differ' : '0 characters differ'}</span></p></section>`; }).join('')}
+        <p class="foot-note"><span>Commit ${esc(d.commit.slice(0,12))}</span><span>${off ? off + ' of 40 differ (highlighted)' : '0 characters differ'}</span></p></section>`; }).join('')}
       <section>
         ${label('getRail(2570)',`<button type="button" class="link" id="recheck">Re-check on ${esc(rpcName(desk.endpoint))} RPC</button>`)}
         <p class="verdict">${r && !same ? 'Changed since the baseline' : 'Operator on chain'} <code>${short(operator)}</code></p>
