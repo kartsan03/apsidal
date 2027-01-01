@@ -601,7 +601,7 @@ function reportHtml(report,value,signature) {
   return `${ok ? `<div class="spotlight clear" role="status"><h4>Checksum verified</h4><p class="path">0 mismatches</p>
       <p>${report.live ? `The raw RPC answers decode to every role and binding in this rail ${esc(value.rail_id)} receipt.` : `${stats.payments} payments, their row digests and every total agree with the bundle.`}</p></div>` :
     `<div class="spotlight" role="alert"><h4>Verification failed. First mismatch:</h4><p class="path">${esc(diff.path)}</p>
-      <p>${esc(diff.reason)}</p><div class="sides">${side('Expected',diff.expected,diff.actual)}${side('Found',diff.actual,diff.expected)}</div></div>`}
+      <p>${esc(diff.reason)}</p><div class="sides">${side('Expected',diff.expected,diff.actual)}${side('Found',diff.actual,diff.expected)}</div>${isAddress(diff.expected) && isAddress(diff.actual) ? '<p class="diff-note">White cells highlight characters that differ; outlined cells match.</p>' : ''}</div>`}
     ${signature ? `<div class="seal ${signature.ok ? 'ok' : 'broken'}"><h4>${signature.ok ? 'Signature verified' : 'Signature not verified'}</h4><p>${signature.ok ? 'Signed by' : 'Claims signer'} <code>${esc(signature.signer ?? 'missing')}</code> ${esc(signature.signedAt ?? '')}</p>
       <ul>${signature.checks.map(c => `<li class="state ${c.ok ? 'pass' : 'fail'}">${esc(c.name)}</li>`).join('')}</ul></div>` : ''}
     <div class="digests">
