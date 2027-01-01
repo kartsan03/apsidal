@@ -1,0 +1,33 @@
+name: Verify Apsidal
+
+"on": [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+      - name: Python tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B -W error -m unittest discover -s tests -v
+      - name: Pinned evidence
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_evidence.py
+      - name: Browser and SDK tests
+        run: node --test tests/sdk.test.mjs
+      - name: Compile Solidity and check coordinator and witness
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          node scripts/compile_sol.mjs
+          node --test tests_evm/coordinator.test.mjs
+          node scripts/receipt_tree.mjs > /dev/null

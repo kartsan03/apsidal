@@ -1,0 +1,14 @@
+{
+  "name": "@apsidal/sdk",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "types": "./verifyReceipt.d.ts",
+  "exports": {
+    ".": {
+      "types": "./verifyReceipt.d.ts",
+      "import": "./verifyReceipt.mjs"
+    }
+  }
+}

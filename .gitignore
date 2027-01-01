@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+node_modules/
+artifacts/
+replay.json
+witness.json
+apsidal_dispute_*.md
+apsidal_bundle_*.json
+apsidal_receipt_verification.json
+apsidal_q1_live_ledger.json
+fresh/

@@ -1,0 +1,20 @@
+{
+  "name": "apsidal",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "compile": "node scripts/compile_sol.mjs",
+    "test:evm": "node --test tests_evm/coordinator.test.mjs",
+    "test:sdk": "node --test tests/sdk.test.mjs",
+    "test:py": "python3 -W error -m unittest discover -s tests -v"
+  },
+  "devDependencies": {
+    "@ethereumjs/block": "10.2.0",
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/util": "10.2.0",
+    "@ethereumjs/vm": "10.2.0",
+    "ethers": "6.18.0",
+    "solc": "0.8.33"
+  }
+}

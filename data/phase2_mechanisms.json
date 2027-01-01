@@ -1,0 +1,4132 @@
+{
+  "schema": "apsidal/phase2-mechanisms/v1",
+  "captured_at": "2027-01-01T04:31:14Z",
+  "chain_id": 314,
+  "mechanism_ids": [
+    "raw_fpv",
+    "retention_capped_fpv",
+    "concave_payer_cap",
+    "bonded_quorum_hybrid"
+  ],
+  "parameters": {
+    "newcomer_cap": "3500000000",
+    "payer_cap": "25000000000",
+    "overlap_credit_bps": 2500,
+    "fee_multiple": 200,
+    "min_bond": "1000000000",
+    "quorum": 2,
+    "max_hold_days": 30
+  },
+  "units": {
+    "base_units": "10^-6 USD stablecoin",
+    "shares": "10^-18",
+    "fil": "attoFIL",
+    "scores": "comparable only inside one mechanism"
+  },
+  "payout_model": {
+    "status": "scenario_model",
+    "minted_per_epoch_atto": "19124526610581769124",
+    "minted_source": "Mean of TotalMintedReward growth over data/rpc_verification_proof.json f02 window",
+    "service_weight_e18": "100000000000000000",
+    "epochs": 262974,
+    "pool_atto_fil": "502925326089113015256288",
+    "note": "The mint rate is held constant. Actual minting follows network power and win counts."
+  },
+  "real_q1": {
+    "status": "indexer_only",
+    "source": "data/mainnet_q1_snapshot.json",
+    "source_sha256": "a3d6c2589f8e8056bf87aeedea148be2574a681b40ac3a832d6f78c322bea5b7",
+    "scenarios": {
+      "baseline": {
+        "excludes": {},
+        "payment_count": 949,
+        "excluded_count": 0,
+        "gross_base_units": "104226533723",
+        "excluded_gross_base_units": "0",
+        "network_fee_base_units": "521133114",
+        "q2_gate_target_base_units": "3500000000",
+        "would_meet_q2_gate": true,
+        "margin_to_gate_base_units": "100726533723",
+        "orchestrators": [
+          "0x97a90f5696be5e3c8d3752c92adac287c2b4484e"
+        ],
+        "mechanisms": {
+          "raw_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "104226533723"
+            ],
+            "scores": [
+              "104226533723"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "104226533723",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "retention_capped_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "3500000000"
+            ],
+            "scores": [
+              "3500000000"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "3500000000",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "concave_payer_cap": {
+            "status": "computed",
+            "credited_base_units": [
+              "26241279774"
+            ],
+            "scores": [
+              "193345683614"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "26241279774",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "bonded_quorum_hybrid": {
+            "status": "computed",
+            "credited_base_units": [
+              "24753267389"
+            ],
+            "scores": [
+              "24753267389"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "24753267389",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          }
+        }
+      },
+      "drop_top_payer": {
+        "excludes": {
+          "payers": [
+            "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f"
+          ]
+        },
+        "payment_count": 934,
+        "excluded_count": 15,
+        "gross_base_units": "1241279774",
+        "excluded_gross_base_units": "102985253949",
+        "network_fee_base_units": "6206837",
+        "q2_gate_target_base_units": "3500000000",
+        "would_meet_q2_gate": false,
+        "margin_to_gate_base_units": "-2258720226",
+        "orchestrators": [
+          "0x97a90f5696be5e3c8d3752c92adac287c2b4484e"
+        ],
+        "mechanisms": {
+          "raw_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "1241279774"
+            ],
+            "scores": [
+              "1241279774"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "1241279774",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": false
+          },
+          "retention_capped_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "1241279774"
+            ],
+            "scores": [
+              "1241279774"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "1241279774",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": false
+          },
+          "concave_payer_cap": {
+            "status": "computed",
+            "credited_base_units": [
+              "1241279774"
+            ],
+            "scores": [
+              "35231800606"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "1241279774",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": false
+          },
+          "bonded_quorum_hybrid": {
+            "status": "computed",
+            "credited_base_units": [
+              "1241279774"
+            ],
+            "scores": [
+              "1241279774"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "1241279774",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": false
+          }
+        }
+      },
+      "drop_self_overlap_rails": {
+        "excludes": {
+          "rails": [
+            "3546",
+            "3572"
+          ]
+        },
+        "payment_count": 945,
+        "excluded_count": 4,
+        "gross_base_units": "24753267389",
+        "excluded_gross_base_units": "79473266334",
+        "network_fee_base_units": "123766780",
+        "q2_gate_target_base_units": "3500000000",
+        "would_meet_q2_gate": true,
+        "margin_to_gate_base_units": "21253267389",
+        "orchestrators": [
+          "0x97a90f5696be5e3c8d3752c92adac287c2b4484e"
+        ],
+        "mechanisms": {
+          "raw_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "24753267389"
+            ],
+            "scores": [
+              "24753267389"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "24753267389",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "retention_capped_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "3500000000"
+            ],
+            "scores": [
+              "3500000000"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "3500000000",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "concave_payer_cap": {
+            "status": "computed",
+            "credited_base_units": [
+              "24753267389"
+            ],
+            "scores": [
+              "188567992077"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "24753267389",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "bonded_quorum_hybrid": {
+            "status": "computed",
+            "credited_base_units": [
+              "24753267389"
+            ],
+            "scores": [
+              "24753267389"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "24753267389",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          }
+        }
+      },
+      "drop_rail_2570": {
+        "excludes": {
+          "rails": [
+            "2570"
+          ]
+        },
+        "payment_count": 938,
+        "excluded_count": 11,
+        "gross_base_units": "80714546108",
+        "excluded_gross_base_units": "23511987615",
+        "network_fee_base_units": "403573171",
+        "q2_gate_target_base_units": "3500000000",
+        "would_meet_q2_gate": true,
+        "margin_to_gate_base_units": "77214546108",
+        "orchestrators": [
+          "0x97a90f5696be5e3c8d3752c92adac287c2b4484e"
+        ],
+        "mechanisms": {
+          "raw_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "80714546108"
+            ],
+            "scores": [
+              "80714546108"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "80714546108",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "retention_capped_fpv": {
+            "status": "computed",
+            "credited_base_units": [
+              "3500000000"
+            ],
+            "scores": [
+              "3500000000"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "3500000000",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "concave_payer_cap": {
+            "status": "computed",
+            "credited_base_units": [
+              "21109596357"
+            ],
+            "scores": [
+              "176186816774"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "21109596357",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": true
+          },
+          "bonded_quorum_hybrid": {
+            "status": "computed",
+            "credited_base_units": [
+              "1241279774"
+            ],
+            "scores": [
+              "1241279774"
+            ],
+            "shares_e18": [
+              "1000000000000000000"
+            ],
+            "bumped_indexes": [],
+            "credited_total_base_units": "1241279774",
+            "payouts_atto_fil": [
+              "502925326089113015256288"
+            ],
+            "dust_burned_atto_fil": "0",
+            "credited_would_meet_q2_gate": false
+          }
+        }
+      }
+    },
+    "operator_counterfactual": {
+      "status": "scenario_model",
+      "orchestrators": [
+        "operator:0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+        "operator:0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+        "operator:0xe1ee0a4c050db89882feabffd421085084bbde4e"
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "79473266334",
+            "23511987615",
+            "1241279774"
+          ],
+          "scores": [
+            "79473266334",
+            "23511987615",
+            "1241279774"
+          ],
+          "shares_e18": [
+            "762505127007427112",
+            "225585431800765481",
+            "11909441191807407"
+          ],
+          "bumped_indexes": [
+            2,
+            1
+          ],
+          "credited_total_base_units": "104226533723",
+          "payouts_atto_fil": [
+            "383483139644830815739849",
+            "113452626849353344607129",
+            "5989559594928854909309"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "3500000000",
+            "3500000000",
+            "1241279774"
+          ],
+          "scores": [
+            "3500000000",
+            "3500000000",
+            "1241279774"
+          ],
+          "shares_e18": [
+            "424691321734031451",
+            "424691321734031450",
+            "150617356531937099"
+          ],
+          "bumped_indexes": [
+            0
+          ],
+          "credited_total_base_units": "8241279774",
+          "payouts_atto_fil": [
+            "213588021470304177021325",
+            "213588021470304176518400",
+            "75749283148504661716561"
+          ],
+          "dust_burned_atto_fil": "2"
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "19868316583",
+            "23511987615",
+            "1241279774"
+          ],
+          "scores": [
+            "140955016168",
+            "153336191471",
+            "35231800606"
+          ],
+          "shares_e18": [
+            "427754701921148092",
+            "465327724117505954",
+            "106917573961345954"
+          ],
+          "bumped_indexes": [
+            0,
+            2
+          ],
+          "credited_total_base_units": "44621583972",
+          "payouts_atto_fil": [
+            "215128672949844741741626",
+            "234025097390101500800848",
+            "53771555749166772713813"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "0",
+            "23511987615",
+            "1241279774"
+          ],
+          "scores": [
+            "0",
+            "23511987615",
+            "1241279774"
+          ],
+          "shares_e18": [
+            "0",
+            "949853901931685710",
+            "50146098068314290"
+          ],
+          "bumped_indexes": [
+            2
+          ],
+          "credited_total_base_units": "24753267389",
+          "payouts_atto_fil": [
+            "0",
+            "477705583366009410685374",
+            "25219742723103604570913"
+          ],
+          "dust_burned_atto_fil": "1"
+        }
+      },
+      "note": "Treats each operator address as a separate orchestrator. No such registration exists."
+    },
+    "notes": [
+      "One orchestrator is admitted, so any positive score gives it the whole share map.",
+      "The rules change credited volume, which is what a gate would read. The first gate check follows Q2.",
+      "The retention rule's newcomer cap equals the first gate target, so its credited total meets that target exactly here. A deployment should let the gate read raw volume.",
+      "No evidence review of payer == operator pairs has been published, so none is marked attested."
+    ]
+  },
+  "stress": {
+    "S1_healthy_3_orch": {
+      "title": "Three orchestrators with repeat payers",
+      "status": "scenario_model",
+      "orchestrators": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "previous_shares_e18": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "flows": [
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-00",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-01",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-02",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-03",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-04",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-05",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-06",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-07",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-08",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-09",
+          "operator": "alpha-operator",
+          "current_base_units": "3000000000",
+          "previous_base_units": "3000000000",
+          "network_fee_base_units": "15000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-00",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-01",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-02",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-03",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-04",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-05",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-06",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-07",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-00",
+          "operator": "gamma-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "2000000000",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-01",
+          "operator": "gamma-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "2000000000",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-02",
+          "operator": "gamma-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "2000000000",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-03",
+          "operator": "gamma-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "2000000000",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-04",
+          "operator": "gamma-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "2000000000",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        }
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "shares_e18": [
+            "500000000000000000",
+            "333333333333333333",
+            "166666666666666667"
+          ],
+          "bumped_indexes": [
+            2
+          ],
+          "credited_total_base_units": "60000000000",
+          "payouts_atto_fil": [
+            "251462663044556507628144",
+            "167641775363037671584454",
+            "83820887681518836043689"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "shares_e18": [
+            "500000000000000000",
+            "333333333333333333",
+            "166666666666666667"
+          ],
+          "bumped_indexes": [
+            2
+          ],
+          "credited_total_base_units": "60000000000",
+          "payouts_atto_fil": [
+            "251462663044556507628144",
+            "167641775363037671584454",
+            "83820887681518836043689"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "547722557500",
+            "400000000000",
+            "223606797745"
+          ],
+          "shares_e18": [
+            "467607641734067296",
+            "341492337922611337",
+            "190900020343321367"
+          ],
+          "bumped_indexes": [
+            1,
+            2
+          ],
+          "credited_total_base_units": "60000000000",
+          "payouts_atto_fil": [
+            "235171725700866927058543",
+            "171745145406662881351223",
+            "96008454981583206846520"
+          ],
+          "dust_burned_atto_fil": "2"
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "30000000000",
+            "20000000000",
+            "10000000000"
+          ],
+          "shares_e18": [
+            "500000000000000000",
+            "333333333333333333",
+            "166666666666666667"
+          ],
+          "bumped_indexes": [
+            2
+          ],
+          "credited_total_base_units": "60000000000",
+          "payouts_atto_fil": [
+            "251462663044556507628144",
+            "167641775363037671584454",
+            "83820887681518836043689"
+          ],
+          "dust_burned_atto_fil": "1"
+        }
+      },
+      "notes": [
+        "Every payer returns with the same volume, so retention leaves the raw split unchanged."
+      ]
+    },
+    "S2_single_whale_capture": {
+      "title": "One new payer supplies most of the volume",
+      "status": "scenario_model",
+      "orchestrators": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "previous_shares_e18": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "flows": [
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-00",
+          "operator": "alpha-operator",
+          "current_base_units": "100000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "500000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-00",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-01",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-02",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-03",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-04",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-05",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-06",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-07",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-08",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-09",
+          "operator": "beta-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-00",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-01",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-02",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-03",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-04",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-05",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-06",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-07",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-08",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-09",
+          "operator": "gamma-operator",
+          "current_base_units": "1500000000",
+          "previous_base_units": "1500000000",
+          "network_fee_base_units": "7500000",
+          "attested": false
+        }
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "100000000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "scores": [
+            "100000000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "shares_e18": [
+            "769230769230769231",
+            "115384615384615385",
+            "115384615384615384"
+          ],
+          "bumped_indexes": [
+            0,
+            1
+          ],
+          "credited_total_base_units": "130000000000",
+          "payouts_atto_fil": [
+            "386865635453163858005511",
+            "58029845317974578876850",
+            "58029845317974578373925"
+          ],
+          "dust_burned_atto_fil": "2"
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "3500000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "scores": [
+            "3500000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "shares_e18": [
+            "104477611940298508",
+            "447761194029850746",
+            "447761194029850746"
+          ],
+          "bumped_indexes": [
+            0
+          ],
+          "credited_total_base_units": "33500000000",
+          "payouts_atto_fil": [
+            "52544437054086434699989",
+            "225190444517513290278149",
+            "225190444517513290278149"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "25000000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "scores": [
+            "158113883008",
+            "387298334620",
+            "387298334620"
+          ],
+          "shares_e18": [
+            "169520847198433786",
+            "415239576400783107",
+            "415239576400783107"
+          ],
+          "bumped_indexes": [
+            0
+          ],
+          "credited_total_base_units": "55000000000",
+          "payouts_atto_fil": [
+            "85256327356175012356117",
+            "208834499366469001450085",
+            "208834499366469001450085"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "100000000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "scores": [
+            "100000000000",
+            "15000000000",
+            "15000000000"
+          ],
+          "shares_e18": [
+            "769230769230769231",
+            "115384615384615385",
+            "115384615384615384"
+          ],
+          "bumped_indexes": [
+            0,
+            1
+          ],
+          "credited_total_base_units": "130000000000",
+          "payouts_atto_fil": [
+            "386865635453163858005511",
+            "58029845317974578876850",
+            "58029845317974578373925"
+          ],
+          "dust_burned_atto_fil": "2"
+        }
+      },
+      "notes": [
+        "The large payer may be a real customer. The scenario measures sensitivity, not intent."
+      ]
+    },
+    "S3_self_payment_wash": {
+      "title": "Self-payment with payer equal to operator",
+      "status": "scenario_model",
+      "orchestrators": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "previous_shares_e18": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "flows": [
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-00",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-01",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-02",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-03",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-00",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-01",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-02",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-03",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-04",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-05",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-06",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-07",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-00",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-01",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-02",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-03",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-04",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-05",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-06",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-07",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-self",
+          "operator": "alpha-self",
+          "current_base_units": "50000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "250000000",
+          "attested": false
+        }
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "600000000000000000",
+            "200000000000000000",
+            "200000000000000000"
+          ],
+          "bumped_indexes": [],
+          "credited_total_base_units": "100000000000",
+          "payouts_atto_fil": [
+            "301755195653467809153772",
+            "100585065217822603051257",
+            "100585065217822603051257"
+          ],
+          "dust_burned_atto_fil": "2",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "201170130435645206102515",
+            "breakeven_micro_usd_per_fil": "1243",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "1242729223561226"
+          }
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "13500000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "13500000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "252336448598130841",
+            "373831775700934580",
+            "373831775700934579"
+          ],
+          "bumped_indexes": [
+            1
+          ],
+          "credited_total_base_units": "53500000000",
+          "payouts_atto_fil": [
+            "126906390695383657994221",
+            "188009467696864678882495",
+            "188009467696864678379570"
+          ],
+          "dust_burned_atto_fil": "2",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "26321325477561054942964",
+            "breakeven_micro_usd_per_fil": "9499",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "9498001922932230"
+          }
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "22500000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "311803398874",
+            "400000000000",
+            "400000000000"
+          ],
+          "shares_e18": [
+            "280448323138591600",
+            "359775838430704200",
+            "359775838430704200"
+          ],
+          "bumped_indexes": [
+            0
+          ],
+          "credited_total_base_units": "62500000000",
+          "payouts_atto_fil": [
+            "141044564365621119309311",
+            "180940380861745947973488",
+            "180940380861745947973488"
+          ],
+          "dust_burned_atto_fil": "1",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "40459499147798516258054",
+            "breakeven_micro_usd_per_fil": "6180",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "6179018654846670"
+          }
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "10000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "10000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "200000000000000000",
+            "400000000000000000",
+            "400000000000000000"
+          ],
+          "bumped_indexes": [],
+          "credited_total_base_units": "50000000000",
+          "payouts_atto_fil": [
+            "100585065217822603051257",
+            "201170130435645206102515",
+            "201170130435645206102515"
+          ],
+          "dust_burned_atto_fil": "1",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "0",
+            "breakeven_micro_usd_per_fil": null,
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": null
+          }
+        }
+      },
+      "notes": [
+        "Principal is assumed to return to the sender, so the 0.5% network fee is the only cost.",
+        "The address equality check is trivial to avoid. S4 repeats the volume with distinct addresses."
+      ]
+    },
+    "S4_sybil_address_split": {
+      "title": "The same volume split across 25 addresses",
+      "status": "scenario_model",
+      "orchestrators": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "previous_shares_e18": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "flows": [
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-00",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-01",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-02",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-03",
+          "operator": "alpha-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-00",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-01",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-02",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-03",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-04",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-05",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-06",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-07",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-00",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-01",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-02",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-03",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-04",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-05",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-06",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-07",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-000",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-001",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-002",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-003",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-004",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-005",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-006",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-007",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-008",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-009",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-010",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-011",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-012",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-013",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-014",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-015",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-016",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-017",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-018",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-019",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-020",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-021",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-022",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-023",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-split-024",
+          "operator": "alpha-operator",
+          "current_base_units": "2000000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "10000000",
+          "attested": false
+        }
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "600000000000000000",
+            "200000000000000000",
+            "200000000000000000"
+          ],
+          "bumped_indexes": [],
+          "credited_total_base_units": "100000000000",
+          "payouts_atto_fil": [
+            "301755195653467809153772",
+            "100585065217822603051257",
+            "100585065217822603051257"
+          ],
+          "dust_burned_atto_fil": "2",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "201170130435645206102515",
+            "breakeven_micro_usd_per_fil": "1243",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "1242729223561226"
+          }
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "13500000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "13500000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "252336448598130841",
+            "373831775700934580",
+            "373831775700934579"
+          ],
+          "bumped_indexes": [
+            1
+          ],
+          "credited_total_base_units": "53500000000",
+          "payouts_atto_fil": [
+            "126906390695383657994221",
+            "188009467696864678882495",
+            "188009467696864678379570"
+          ],
+          "dust_burned_atto_fil": "2",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "26321325477561054942964",
+            "breakeven_micro_usd_per_fil": "9499",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "9498001922932230"
+          }
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "1318033988725",
+            "400000000000",
+            "400000000000"
+          ],
+          "shares_e18": [
+            "622291235995896990",
+            "188854382002051505",
+            "188854382002051505"
+          ],
+          "bumped_indexes": [
+            1,
+            2
+          ],
+          "credited_total_base_units": "100000000000",
+          "payouts_atto_fil": [
+            "312966022785633676765325",
+            "94979651651739669245481",
+            "94979651651739669245481"
+          ],
+          "dust_burned_atto_fil": "1",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "212380957567811073714068",
+            "breakeven_micro_usd_per_fil": "1178",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "1177130016094675"
+          }
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "60000000000",
+            "20000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "600000000000000000",
+            "200000000000000000",
+            "200000000000000000"
+          ],
+          "bumped_indexes": [],
+          "credited_total_base_units": "100000000000",
+          "payouts_atto_fil": [
+            "301755195653467809153772",
+            "100585065217822603051257",
+            "100585065217822603051257"
+          ],
+          "dust_burned_atto_fil": "2",
+          "without_added_volume": {
+            "status": "computed",
+            "shares_e18": [
+              "200000000000000000",
+              "400000000000000000",
+              "400000000000000000"
+            ],
+            "payouts_atto_fil": [
+              "100585065217822603051257",
+              "201170130435645206102515",
+              "201170130435645206102515"
+            ]
+          },
+          "economics": {
+            "added_volume_fee_base_units": "250000000",
+            "marginal_reward_atto_fil": "201170130435645206102515",
+            "breakeven_micro_usd_per_fil": "1243",
+            "cost_to_reward_ratio_e18_at_1_usd_per_fil": "1242729223561226"
+          }
+        }
+      },
+      "notes": [
+        "Square-root weighting rewards address splitting, so it needs a cost per identity.",
+        "The linear and retention rules do not change when one orchestrator splits addresses.",
+        "The hybrid rule sees no overlap here and counts the volume. Fees and evidence remain."
+      ],
+      "address_split_sweep": [
+        {
+          "addresses": 1,
+          "alpha_share_e18": {
+            "raw_fpv": "600000000000000000",
+            "retention_capped_fpv": "252336448598130841",
+            "concave_payer_cap": "309221647596401560",
+            "bonded_quorum_hybrid": "600000000000000000"
+          },
+          "breakeven_micro_usd_per_fil": {
+            "raw_fpv": "1243",
+            "retention_capped_fpv": "9499",
+            "concave_payer_cap": "4552",
+            "bonded_quorum_hybrid": "1243"
+          }
+        },
+        {
+          "addresses": 5,
+          "alpha_share_e18": {
+            "raw_fpv": "600000000000000000",
+            "retention_capped_fpv": "252336448598130841",
+            "concave_payer_cap": "466666666666666667",
+            "bonded_quorum_hybrid": "600000000000000000"
+          },
+          "breakeven_micro_usd_per_fil": {
+            "raw_fpv": "1243",
+            "retention_capped_fpv": "9499",
+            "concave_payer_cap": "1865",
+            "bonded_quorum_hybrid": "1243"
+          }
+        },
+        {
+          "addresses": 25,
+          "alpha_share_e18": {
+            "raw_fpv": "600000000000000000",
+            "retention_capped_fpv": "252336448598130841",
+            "concave_payer_cap": "622291235995896990",
+            "bonded_quorum_hybrid": "600000000000000000"
+          },
+          "breakeven_micro_usd_per_fil": {
+            "raw_fpv": "1243",
+            "retention_capped_fpv": "9499",
+            "concave_payer_cap": "1178",
+            "bonded_quorum_hybrid": "1243"
+          }
+        },
+        {
+          "addresses": 100,
+          "alpha_share_e18": {
+            "raw_fpv": "600000000000000000",
+            "retention_capped_fpv": "252336448598130841",
+            "concave_payer_cap": "752786404492418806",
+            "bonded_quorum_hybrid": "600000000000000000"
+          },
+          "breakeven_micro_usd_per_fil": {
+            "raw_fpv": "1243",
+            "retention_capped_fpv": "9499",
+            "concave_payer_cap": "900",
+            "bonded_quorum_hybrid": "1243"
+          }
+        }
+      ]
+    },
+    "S5_delayed_indexer_omission_days_1_to_90": {
+      "title": "An indexer omits one settled payment",
+      "status": "scenario_model",
+      "orchestrators": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "previous_shares_e18": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "truth_base_units": [
+        "60000000000",
+        "30000000000",
+        "10000000000"
+      ],
+      "incomplete_base_units": [
+        "60000000000",
+        "22000000000",
+        "10000000000"
+      ],
+      "omitted_base_units": "8000000000",
+      "flows": [
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer",
+          "operator": "alpha-operator",
+          "current_base_units": "60000000000",
+          "previous_base_units": "60000000000",
+          "network_fee_base_units": "300000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer",
+          "operator": "beta-operator",
+          "current_base_units": "22000000000",
+          "previous_base_units": "22000000000",
+          "network_fee_base_units": "110000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer",
+          "operator": "gamma-operator",
+          "current_base_units": "10000000000",
+          "previous_base_units": "10000000000",
+          "network_fee_base_units": "50000000",
+          "attested": false
+        }
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "22000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "60000000000",
+            "22000000000",
+            "10000000000"
+          ],
+          "shares_e18": [
+            "652173913043478261",
+            "239130434782608696",
+            "108695652173913043"
+          ],
+          "bumped_indexes": [
+            0,
+            1
+          ],
+          "credited_total_base_units": "92000000000",
+          "payouts_atto_fil": [
+            "327994777884204140450134",
+            "120264751890874851649260",
+            "54665796314034023156893"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "22000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "60000000000",
+            "22000000000",
+            "10000000000"
+          ],
+          "shares_e18": [
+            "652173913043478261",
+            "239130434782608696",
+            "108695652173913043"
+          ],
+          "bumped_indexes": [
+            0,
+            1
+          ],
+          "credited_total_base_units": "92000000000",
+          "payouts_atto_fil": [
+            "327994777884204140450134",
+            "120264751890874851649260",
+            "54665796314034023156893"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "25000000000",
+            "22000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "158113883008",
+            "148323969741",
+            "100000000000"
+          ],
+          "shares_e18": [
+            "389023517220589449",
+            "364936407221398835",
+            "246040075558011716"
+          ],
+          "bumped_indexes": [
+            0
+          ],
+          "credited_total_base_units": "57000000000",
+          "payouts_atto_fil": [
+            "195649779254498621175618",
+            "183535761603611346892690",
+            "123739785231003047187978"
+          ],
+          "dust_burned_atto_fil": "2"
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "60000000000",
+            "30000000000",
+            "10000000000"
+          ],
+          "scores": [
+            "60000000000",
+            "30000000000",
+            "10000000000"
+          ],
+          "shares_e18": [
+            "600000000000000000",
+            "300000000000000000",
+            "100000000000000000"
+          ],
+          "bumped_indexes": [],
+          "credited_total_base_units": "100000000000",
+          "evaluator_reports": "two complete, one incomplete",
+          "payouts_atto_fil": [
+            "301755195653467809153772",
+            "150877597826733904576886",
+            "50292532608911301525628"
+          ],
+          "dust_burned_atto_fil": "2"
+        }
+      },
+      "hybrid_without_quorum": {
+        "status": "held_no_quorum",
+        "credited_base_units": [
+          "60000000000",
+          "22000000000",
+          "10000000000"
+        ],
+        "scores": [
+          "60000000000",
+          "22000000000",
+          "10000000000"
+        ],
+        "shares_e18": [
+          "500000000000000000",
+          "350000000000000000",
+          "150000000000000000"
+        ],
+        "bumped_indexes": [],
+        "credited_total_base_units": "92000000000",
+        "payouts_atto_fil": [
+          "251462663044556507628144",
+          "176023864131189555339700",
+          "75438798913366952288443"
+        ],
+        "dust_burned_atto_fil": "1",
+        "evaluator_reports": "three different vectors"
+      },
+      "truth_shares_e18": [
+        "600000000000000000",
+        "300000000000000000",
+        "100000000000000000"
+      ],
+      "incomplete_shares_e18": [
+        "652173913043478261",
+        "239130434782608696",
+        "108695652173913043"
+      ],
+      "breakeven_day": 56,
+      "bounded_hold_breakeven_day": 73,
+      "max_hold_days": 30,
+      "days": [
+        {
+          "day": 1,
+          "hold_misallocated_atto_fil": "550786366384754950656",
+          "bounded_hold_misallocated_atto_fil": "550786366384754950656",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 2,
+          "hold_misallocated_atto_fil": "1101572732769509901312",
+          "bounded_hold_misallocated_atto_fil": "1101572732769509901312",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 3,
+          "hold_misallocated_atto_fil": "1652359099154264851968",
+          "bounded_hold_misallocated_atto_fil": "1652359099154264851968",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 4,
+          "hold_misallocated_atto_fil": "2203145465539019802624",
+          "bounded_hold_misallocated_atto_fil": "2203145465539019802624",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 5,
+          "hold_misallocated_atto_fil": "2753931831923774753280",
+          "bounded_hold_misallocated_atto_fil": "2753931831923774753280",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 6,
+          "hold_misallocated_atto_fil": "3304718198308529703936",
+          "bounded_hold_misallocated_atto_fil": "3304718198308529703936",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 7,
+          "hold_misallocated_atto_fil": "3855504564693284654592",
+          "bounded_hold_misallocated_atto_fil": "3855504564693284654592",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 8,
+          "hold_misallocated_atto_fil": "4406290931078039605248",
+          "bounded_hold_misallocated_atto_fil": "4406290931078039605248",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 9,
+          "hold_misallocated_atto_fil": "4957077297462794555904",
+          "bounded_hold_misallocated_atto_fil": "4957077297462794555904",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 10,
+          "hold_misallocated_atto_fil": "5507863663847549506560",
+          "bounded_hold_misallocated_atto_fil": "5507863663847549506560",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 11,
+          "hold_misallocated_atto_fil": "6058650030232304457216",
+          "bounded_hold_misallocated_atto_fil": "6058650030232304457216",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 12,
+          "hold_misallocated_atto_fil": "6609436396617059407872",
+          "bounded_hold_misallocated_atto_fil": "6609436396617059407872",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 13,
+          "hold_misallocated_atto_fil": "7160222763001814358528",
+          "bounded_hold_misallocated_atto_fil": "7160222763001814358528",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 14,
+          "hold_misallocated_atto_fil": "7711009129386569309184",
+          "bounded_hold_misallocated_atto_fil": "7711009129386569309184",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 15,
+          "hold_misallocated_atto_fil": "8261795495771324259840",
+          "bounded_hold_misallocated_atto_fil": "8261795495771324259840",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 16,
+          "hold_misallocated_atto_fil": "8812581862156079210496",
+          "bounded_hold_misallocated_atto_fil": "8812581862156079210496",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 17,
+          "hold_misallocated_atto_fil": "9363368228540834161152",
+          "bounded_hold_misallocated_atto_fil": "9363368228540834161152",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 18,
+          "hold_misallocated_atto_fil": "9914154594925589111808",
+          "bounded_hold_misallocated_atto_fil": "9914154594925589111808",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 19,
+          "hold_misallocated_atto_fil": "10464940961310344062464",
+          "bounded_hold_misallocated_atto_fil": "10464940961310344062464",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 20,
+          "hold_misallocated_atto_fil": "11015727327695099013120",
+          "bounded_hold_misallocated_atto_fil": "11015727327695099013120",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 21,
+          "hold_misallocated_atto_fil": "11566513694079853963776",
+          "bounded_hold_misallocated_atto_fil": "11566513694079853963776",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 22,
+          "hold_misallocated_atto_fil": "12117300060464608914432",
+          "bounded_hold_misallocated_atto_fil": "12117300060464608914432",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 23,
+          "hold_misallocated_atto_fil": "12668086426849363865088",
+          "bounded_hold_misallocated_atto_fil": "12668086426849363865088",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 24,
+          "hold_misallocated_atto_fil": "13218872793234118815744",
+          "bounded_hold_misallocated_atto_fil": "13218872793234118815744",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 25,
+          "hold_misallocated_atto_fil": "13769659159618873766400",
+          "bounded_hold_misallocated_atto_fil": "13769659159618873766400",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 26,
+          "hold_misallocated_atto_fil": "14320445526003628717056",
+          "bounded_hold_misallocated_atto_fil": "14320445526003628717056",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 27,
+          "hold_misallocated_atto_fil": "14871231892388383667712",
+          "bounded_hold_misallocated_atto_fil": "14871231892388383667712",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 28,
+          "hold_misallocated_atto_fil": "15422018258773138618368",
+          "bounded_hold_misallocated_atto_fil": "15422018258773138618368",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 29,
+          "hold_misallocated_atto_fil": "15972804625157893569024",
+          "bounded_hold_misallocated_atto_fil": "15972804625157893569024",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 30,
+          "hold_misallocated_atto_fil": "16523590991542648519680",
+          "bounded_hold_misallocated_atto_fil": "16523590991542648519680",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 31,
+          "hold_misallocated_atto_fil": "17074377357927403470336",
+          "bounded_hold_misallocated_atto_fil": "16858852258037716748599",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 32,
+          "hold_misallocated_atto_fil": "17625163724312158420992",
+          "bounded_hold_misallocated_atto_fil": "17194113524532784977517",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 33,
+          "hold_misallocated_atto_fil": "18175950090696913371648",
+          "bounded_hold_misallocated_atto_fil": "17529374791027853206435",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 34,
+          "hold_misallocated_atto_fil": "18726736457081668322304",
+          "bounded_hold_misallocated_atto_fil": "17864636057522921435354",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 35,
+          "hold_misallocated_atto_fil": "19277522823466423272960",
+          "bounded_hold_misallocated_atto_fil": "18199897324017989664272",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 36,
+          "hold_misallocated_atto_fil": "19828309189851178223616",
+          "bounded_hold_misallocated_atto_fil": "18535158590513057893190",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 37,
+          "hold_misallocated_atto_fil": "20379095556235933174272",
+          "bounded_hold_misallocated_atto_fil": "18870419857008126122109",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 38,
+          "hold_misallocated_atto_fil": "20929881922620688124928",
+          "bounded_hold_misallocated_atto_fil": "19205681123503194351027",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 39,
+          "hold_misallocated_atto_fil": "21480668289005443075584",
+          "bounded_hold_misallocated_atto_fil": "19540942389998262579945",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 40,
+          "hold_misallocated_atto_fil": "22031454655390198026240",
+          "bounded_hold_misallocated_atto_fil": "19876203656493330808864",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 41,
+          "hold_misallocated_atto_fil": "22582241021774952976896",
+          "bounded_hold_misallocated_atto_fil": "20211464922988399037782",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 42,
+          "hold_misallocated_atto_fil": "23133027388159707927552",
+          "bounded_hold_misallocated_atto_fil": "20546726189483467266700",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 43,
+          "hold_misallocated_atto_fil": "23683813754544462878208",
+          "bounded_hold_misallocated_atto_fil": "20881987455978535495619",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 44,
+          "hold_misallocated_atto_fil": "24234600120929217828864",
+          "bounded_hold_misallocated_atto_fil": "21217248722473603724537",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 45,
+          "hold_misallocated_atto_fil": "24785386487313972779520",
+          "bounded_hold_misallocated_atto_fil": "21552509988968671953455",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 46,
+          "hold_misallocated_atto_fil": "25336172853698727730176",
+          "bounded_hold_misallocated_atto_fil": "21887771255463740182373",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 47,
+          "hold_misallocated_atto_fil": "25886959220083482680832",
+          "bounded_hold_misallocated_atto_fil": "22223032521958808411292",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 48,
+          "hold_misallocated_atto_fil": "26437745586468237631488",
+          "bounded_hold_misallocated_atto_fil": "22558293788453876640210",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 49,
+          "hold_misallocated_atto_fil": "26988531952852992582144",
+          "bounded_hold_misallocated_atto_fil": "22893555054948944869128",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 50,
+          "hold_misallocated_atto_fil": "27539318319237747532800",
+          "bounded_hold_misallocated_atto_fil": "23228816321444013098047",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 51,
+          "hold_misallocated_atto_fil": "28090104685622502483456",
+          "bounded_hold_misallocated_atto_fil": "23564077587939081326965",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 52,
+          "hold_misallocated_atto_fil": "28640891052007257434112",
+          "bounded_hold_misallocated_atto_fil": "23899338854434149555883",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 53,
+          "hold_misallocated_atto_fil": "29191677418392012384768",
+          "bounded_hold_misallocated_atto_fil": "24234600120929217784802",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 54,
+          "hold_misallocated_atto_fil": "29742463784776767335424",
+          "bounded_hold_misallocated_atto_fil": "24569861387424286013720",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 55,
+          "hold_misallocated_atto_fil": "30293250151161522286080",
+          "bounded_hold_misallocated_atto_fil": "24905122653919354242638",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 56,
+          "hold_misallocated_atto_fil": "30844036517546277236736",
+          "bounded_hold_misallocated_atto_fil": "25240383920414422471557",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 57,
+          "hold_misallocated_atto_fil": "31394822883931032187392",
+          "bounded_hold_misallocated_atto_fil": "25575645186909490700475",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 58,
+          "hold_misallocated_atto_fil": "31945609250315787138048",
+          "bounded_hold_misallocated_atto_fil": "25910906453404558929393",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 59,
+          "hold_misallocated_atto_fil": "32496395616700542088704",
+          "bounded_hold_misallocated_atto_fil": "26246167719899627158311",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 60,
+          "hold_misallocated_atto_fil": "33047181983085297039360",
+          "bounded_hold_misallocated_atto_fil": "26581428986394695387230",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 61,
+          "hold_misallocated_atto_fil": "33597968349470051990016",
+          "bounded_hold_misallocated_atto_fil": "26916690252889763616148",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 62,
+          "hold_misallocated_atto_fil": "34148754715854806940672",
+          "bounded_hold_misallocated_atto_fil": "27251951519384831845066",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 63,
+          "hold_misallocated_atto_fil": "34699541082239561891328",
+          "bounded_hold_misallocated_atto_fil": "27587212785879900073985",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 64,
+          "hold_misallocated_atto_fil": "35250327448624316841984",
+          "bounded_hold_misallocated_atto_fil": "27922474052374968302903",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 65,
+          "hold_misallocated_atto_fil": "35801113815009071792640",
+          "bounded_hold_misallocated_atto_fil": "28257735318870036531821",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 66,
+          "hold_misallocated_atto_fil": "36351900181393826743296",
+          "bounded_hold_misallocated_atto_fil": "28592996585365104760740",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 67,
+          "hold_misallocated_atto_fil": "36902686547778581693952",
+          "bounded_hold_misallocated_atto_fil": "28928257851860172989658",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 68,
+          "hold_misallocated_atto_fil": "37453472914163336644608",
+          "bounded_hold_misallocated_atto_fil": "29263519118355241218576",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 69,
+          "hold_misallocated_atto_fil": "38004259280548091595264",
+          "bounded_hold_misallocated_atto_fil": "29598780384850309447495",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 70,
+          "hold_misallocated_atto_fil": "38555045646932846545920",
+          "bounded_hold_misallocated_atto_fil": "29934041651345377676413",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 71,
+          "hold_misallocated_atto_fil": "39105832013317601496576",
+          "bounded_hold_misallocated_atto_fil": "30269302917840445905331",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 72,
+          "hold_misallocated_atto_fil": "39656618379702356447232",
+          "bounded_hold_misallocated_atto_fil": "30604564184335514134249",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 73,
+          "hold_misallocated_atto_fil": "40207404746087111397888",
+          "bounded_hold_misallocated_atto_fil": "30939825450830582363168",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 74,
+          "hold_misallocated_atto_fil": "40758191112471866348544",
+          "bounded_hold_misallocated_atto_fil": "31275086717325650592086",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 75,
+          "hold_misallocated_atto_fil": "41308977478856621299200",
+          "bounded_hold_misallocated_atto_fil": "31610347983820718821004",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 76,
+          "hold_misallocated_atto_fil": "41859763845241376249856",
+          "bounded_hold_misallocated_atto_fil": "31945609250315787049923",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 77,
+          "hold_misallocated_atto_fil": "42410550211626131200512",
+          "bounded_hold_misallocated_atto_fil": "32280870516810855278841",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 78,
+          "hold_misallocated_atto_fil": "42961336578010886151168",
+          "bounded_hold_misallocated_atto_fil": "32616131783305923507759",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 79,
+          "hold_misallocated_atto_fil": "43512122944395641101824",
+          "bounded_hold_misallocated_atto_fil": "32951393049800991736678",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 80,
+          "hold_misallocated_atto_fil": "44062909310780396052480",
+          "bounded_hold_misallocated_atto_fil": "33286654316296059965596",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 81,
+          "hold_misallocated_atto_fil": "44613695677165151003136",
+          "bounded_hold_misallocated_atto_fil": "33621915582791128194514",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 82,
+          "hold_misallocated_atto_fil": "45164482043549905953792",
+          "bounded_hold_misallocated_atto_fil": "33957176849286196423433",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 83,
+          "hold_misallocated_atto_fil": "45715268409934660904448",
+          "bounded_hold_misallocated_atto_fil": "34292438115781264652351",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 84,
+          "hold_misallocated_atto_fil": "46266054776319415855104",
+          "bounded_hold_misallocated_atto_fil": "34627699382276332881269",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 85,
+          "hold_misallocated_atto_fil": "46816841142704170805760",
+          "bounded_hold_misallocated_atto_fil": "34962960648771401110187",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 86,
+          "hold_misallocated_atto_fil": "47367627509088925756416",
+          "bounded_hold_misallocated_atto_fil": "35298221915266469339106",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 87,
+          "hold_misallocated_atto_fil": "47918413875473680707072",
+          "bounded_hold_misallocated_atto_fil": "35633483181761537568024",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 88,
+          "hold_misallocated_atto_fil": "48469200241858435657728",
+          "bounded_hold_misallocated_atto_fil": "35968744448256605796942",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 89,
+          "hold_misallocated_atto_fil": "49019986608243190608384",
+          "bounded_hold_misallocated_atto_fil": "36304005714751674025861",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        },
+        {
+          "day": 90,
+          "hold_misallocated_atto_fil": "49570772974627945559040",
+          "bounded_hold_misallocated_atto_fil": "36639266981246742254779",
+          "immediate_misallocated_atto_fil": "30612845935859052927626"
+        }
+      ],
+      "breakeven_sensitivity": [
+        {
+          "omitted_base_units": "2000000000",
+          "breakeven_day": 14
+        },
+        {
+          "omitted_base_units": "4000000000",
+          "breakeven_day": 27
+        },
+        {
+          "omitted_base_units": "6000000000",
+          "breakeven_day": 41
+        },
+        {
+          "omitted_base_units": "8000000000",
+          "breakeven_day": 56
+        },
+        {
+          "omitted_base_units": "10000000000",
+          "breakeven_day": 72
+        },
+        {
+          "omitted_base_units": "12000000000",
+          "breakeven_day": 88
+        },
+        {
+          "omitted_base_units": "15000000000",
+          "breakeven_day": null
+        }
+      ],
+      "notes": [
+        "Holding wins before the breakeven day and loses from that day on.",
+        "The breakeven day depends on how far the previous map is from the complete one.",
+        "The hybrid candidate bounds a hold at 30 days. After that the unconfirmed map pays until confirmation. A null breakeven day was not reached within 90 days."
+      ]
+    },
+    "S6_honest_newcomer_ramp": {
+      "title": "A new orchestrator with eight real payers",
+      "status": "scenario_model",
+      "orchestrators": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "previous_shares_e18": [
+        "615384615384615385",
+        "384615384615384615",
+        "0"
+      ],
+      "flows": [
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-00",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-01",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-02",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-03",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-04",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-05",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-06",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "alpha",
+          "payer": "alpha-payer-07",
+          "operator": "alpha-operator",
+          "current_base_units": "5000000000",
+          "previous_base_units": "5000000000",
+          "network_fee_base_units": "25000000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-00",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-01",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-02",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-03",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-04",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-05",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-06",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-07",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-08",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "beta",
+          "payer": "beta-payer-09",
+          "operator": "beta-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "2500000000",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-00",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-01",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-02",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-03",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-04",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-05",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-06",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        },
+        {
+          "orchestrator": "gamma",
+          "payer": "gamma-payer-07",
+          "operator": "gamma-operator",
+          "current_base_units": "2500000000",
+          "previous_base_units": "0",
+          "network_fee_base_units": "12500000",
+          "attested": false
+        }
+      ],
+      "mechanisms": {
+        "raw_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "40000000000",
+            "25000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "40000000000",
+            "25000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "470588235294117647",
+            "294117647058823529",
+            "235294117647058824"
+          ],
+          "bumped_indexes": [
+            2
+          ],
+          "credited_total_base_units": "85000000000",
+          "payouts_atto_fil": [
+            "236670741688994360091022",
+            "147919213555621474868291",
+            "118335370844497180296973"
+          ],
+          "dust_burned_atto_fil": "2"
+        },
+        "retention_capped_fpv": {
+          "status": "computed",
+          "credited_base_units": [
+            "40000000000",
+            "25000000000",
+            "3500000000"
+          ],
+          "scores": [
+            "40000000000",
+            "25000000000",
+            "3500000000"
+          ],
+          "shares_e18": [
+            "583941605839416058",
+            "364963503649635037",
+            "51094890510948905"
+          ],
+          "bumped_indexes": [
+            1
+          ],
+          "credited_total_base_units": "68500000000",
+          "payouts_atto_fil": [
+            "293679022533788621849234",
+            "183549389083617889032965",
+            "25696914471706504374088"
+          ],
+          "dust_burned_atto_fil": "1"
+        },
+        "concave_payer_cap": {
+          "status": "computed",
+          "credited_base_units": [
+            "40000000000",
+            "25000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "565685424944",
+            "500000000000",
+            "400000000000"
+          ],
+          "shares_e18": [
+            "385952821333140676",
+            "341137321481588513",
+            "272909857185270811"
+          ],
+          "bumped_indexes": [
+            0,
+            2
+          ],
+          "credited_total_base_units": "85000000000",
+          "payouts_atto_fil": [
+            "194105448523982948736827",
+            "171566598647294481232058",
+            "137253278917835585287401"
+          ],
+          "dust_burned_atto_fil": "2"
+        },
+        "bonded_quorum_hybrid": {
+          "status": "computed",
+          "credited_base_units": [
+            "40000000000",
+            "25000000000",
+            "20000000000"
+          ],
+          "scores": [
+            "40000000000",
+            "25000000000",
+            "20000000000"
+          ],
+          "shares_e18": [
+            "470588235294117647",
+            "294117647058823529",
+            "235294117647058824"
+          ],
+          "bumped_indexes": [
+            2
+          ],
+          "credited_total_base_units": "85000000000",
+          "payouts_atto_fil": [
+            "236670741688994360091022",
+            "147919213555621474868291",
+            "118335370844497180296973"
+          ],
+          "dust_burned_atto_fil": "2"
+        }
+      },
+      "notes": [
+        "Retention delays full credit for a real newcomer by one quarter.",
+        "All rules agree again from the newcomer's second quarter, except the concave rule."
+      ],
+      "newcomer_ramp": [
+        {
+          "newcomer_quarter": 1,
+          "newcomer_share_e18": {
+            "raw_fpv": "235294117647058824",
+            "retention_capped_fpv": "51094890510948905",
+            "concave_payer_cap": "272909857185270811",
+            "bonded_quorum_hybrid": "235294117647058824"
+          }
+        },
+        {
+          "newcomer_quarter": 2,
+          "newcomer_share_e18": {
+            "raw_fpv": "235294117647058824",
+            "retention_capped_fpv": "235294117647058824",
+            "concave_payer_cap": "272909857185270811",
+            "bonded_quorum_hybrid": "235294117647058824"
+          }
+        },
+        {
+          "newcomer_quarter": 3,
+          "newcomer_share_e18": {
+            "raw_fpv": "235294117647058824",
+            "retention_capped_fpv": "235294117647058824",
+            "concave_payer_cap": "272909857185270811",
+            "bonded_quorum_hybrid": "235294117647058824"
+          }
+        }
+      ]
+    }
+  },
+  "evm_test_vectors": [
+    {
+      "id": "V01_q1_single_orchestrator",
+      "purpose": "Quarter 1 total in atto-USD, one recipient",
+      "volumes": [
+        "104226533723000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "104226533723000000000000"
+        ],
+        [
+          "104226533723000000000000"
+        ],
+        [
+          "104226533723000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "1000000000000000000"
+      ],
+      "expected_quorum_volumes": [
+        "104226533723000000000000"
+      ],
+      "expected_effective_volumes": [
+        "104226533723000000000000"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "1000000000000000000"
+      ],
+      "expected_remainders": [
+        "0"
+      ],
+      "expected_tie_break_winners": [],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V02_q1_operator_counterfactual",
+      "purpose": "Quarter 1 volume by operator address, sorted",
+      "volumes": [
+        "79473266334000000000000",
+        "23511987615000000000000",
+        "1241279774000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "79473266334000000000000",
+          "23511987615000000000000",
+          "1241279774000000000000"
+        ],
+        [
+          "79473266334000000000000",
+          "23511987615000000000000",
+          "1241279774000000000000"
+        ],
+        [
+          "79473266334000000000000",
+          "23511987615000000000000",
+          "1241279774000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "expected_quorum_volumes": [
+        "79473266334000000000000",
+        "23511987615000000000000",
+        "1241279774000000000000"
+      ],
+      "expected_effective_volumes": [
+        "79473266334000000000000",
+        "23511987615000000000000",
+        "1241279774000000000000"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "762505127007427112",
+        "225585431800765481",
+        "11909441191807407"
+      ],
+      "expected_remainders": [
+        "39667502024000000000000",
+        "81565717960000000000000",
+        "87219847462000000000000"
+      ],
+      "expected_tie_break_winners": [
+        2,
+        1
+      ],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V03_six_way_tie",
+      "purpose": "Equal remainders: four spare units go to indexes 0 to 3",
+      "volumes": [
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        [
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        [
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000",
+          "1000000000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "166666666666666667",
+        "166666666666666667",
+        "166666666666666667",
+        "166666666666666667",
+        "166666666666666666",
+        "166666666666666666"
+      ],
+      "expected_quorum_volumes": [
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000"
+      ],
+      "expected_effective_volumes": [
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000",
+        "1000000000000000000"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "166666666666666667",
+        "166666666666666667",
+        "166666666666666667",
+        "166666666666666667",
+        "166666666666666666",
+        "166666666666666666"
+      ],
+      "expected_remainders": [
+        "4000000000000000000",
+        "4000000000000000000",
+        "4000000000000000000",
+        "4000000000000000000",
+        "4000000000000000000",
+        "4000000000000000000"
+      ],
+      "expected_tie_break_winners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V04_distinct_remainders",
+      "purpose": "Order follows the remainder, not the volume",
+      "volumes": [
+        "1",
+        "2",
+        "4"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "1",
+          "2",
+          "4"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "expected_quorum_volumes": [
+        "1",
+        "2",
+        "4"
+      ],
+      "expected_effective_volumes": [
+        "1",
+        "2",
+        "4"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "142857142857142857",
+        "285714285714285714",
+        "571428571428571429"
+      ],
+      "expected_remainders": [
+        "1",
+        "2",
+        "4"
+      ],
+      "expected_tie_break_winners": [
+        2
+      ],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V05_zero_entry",
+      "purpose": "A zero volume keeps a zero share",
+      "volumes": [
+        "0",
+        "7000000000000000000",
+        "0",
+        "11000000000000000000",
+        "13000000000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "0",
+          "7000000000000000000",
+          "0",
+          "11000000000000000000",
+          "13000000000000000000"
+        ],
+        [
+          "0",
+          "7000000000000000000",
+          "0",
+          "11000000000000000000",
+          "13000000000000000000"
+        ],
+        [
+          "0",
+          "7000000000000000000",
+          "0",
+          "11000000000000000000",
+          "13000000000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "200000000000000000",
+        "200000000000000000",
+        "200000000000000000",
+        "200000000000000000",
+        "200000000000000000"
+      ],
+      "expected_quorum_volumes": [
+        "0",
+        "7000000000000000000",
+        "0",
+        "11000000000000000000",
+        "13000000000000000000"
+      ],
+      "expected_effective_volumes": [
+        "0",
+        "7000000000000000000",
+        "0",
+        "11000000000000000000",
+        "13000000000000000000"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "0",
+        "225806451612903226",
+        "0",
+        "354838709677419355",
+        "419354838709677419"
+      ],
+      "expected_remainders": [
+        "0",
+        "25000000000000000000",
+        "0",
+        "26000000000000000000",
+        "11000000000000000000"
+      ],
+      "expected_tie_break_winners": [
+        3,
+        1
+      ],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V06_all_zero_holds",
+      "purpose": "No volume: the previous map stands",
+      "volumes": [
+        "0",
+        "0",
+        "0"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "expected_quorum_volumes": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_effective_volumes": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_status": "held_zero_volume",
+      "expected_shares": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "expected_remainders": null,
+      "expected_tie_break_winners": [],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V07_underbonded_excluded",
+      "purpose": "An orchestrator below the minimum bond scores zero",
+      "volumes": [
+        "5000000000000000000",
+        "3000000000000000000",
+        "2000000000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "999999999999999999999",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "5000000000000000000",
+          "3000000000000000000",
+          "2000000000000000000"
+        ],
+        [
+          "5000000000000000000",
+          "3000000000000000000",
+          "2000000000000000000"
+        ],
+        [
+          "5000000000000000000",
+          "3000000000000000000",
+          "2000000000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "expected_quorum_volumes": [
+        "5000000000000000000",
+        "3000000000000000000",
+        "2000000000000000000"
+      ],
+      "expected_effective_volumes": [
+        "5000000000000000000",
+        "0",
+        "2000000000000000000"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "714285714285714286",
+        "0",
+        "285714285714285714"
+      ],
+      "expected_remainders": [
+        "5000000000000000000",
+        "0",
+        "2000000000000000000"
+      ],
+      "expected_tie_break_winners": [
+        0
+      ],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V08_two_of_three_quorum",
+      "purpose": "One dissenting evaluator is outvoted",
+      "volumes": [
+        "60000000000000000000000",
+        "30000000000000000000000",
+        "10000000000000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "60000000000000000000000",
+          "30000000000000000000000",
+          "10000000000000000000000"
+        ],
+        [
+          "60000000000000000000000",
+          "22000000000000000000000",
+          "10000000000000000000000"
+        ],
+        [
+          "60000000000000000000000",
+          "30000000000000000000000",
+          "10000000000000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "expected_quorum_volumes": [
+        "60000000000000000000000",
+        "30000000000000000000000",
+        "10000000000000000000000"
+      ],
+      "expected_effective_volumes": [
+        "60000000000000000000000",
+        "30000000000000000000000",
+        "10000000000000000000000"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "600000000000000000",
+        "300000000000000000",
+        "100000000000000000"
+      ],
+      "expected_remainders": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_tie_break_winners": [],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V09_no_quorum_holds",
+      "purpose": "Three different reports: the previous map stands",
+      "volumes": [
+        "5000000000000000000",
+        "3000000000000000000",
+        "3000000000000000000"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "5000000000000000000",
+          "3000000000000000000",
+          "3000000000000000000"
+        ],
+        [
+          "5000000000000000000",
+          "3000000000000000000",
+          "2000000000000000000"
+        ],
+        [
+          "5000000000000000000",
+          "4000000000000000000",
+          "3000000000000000000"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "expected_quorum_volumes": null,
+      "expected_effective_volumes": null,
+      "expected_status": "held_no_quorum",
+      "expected_shares": [
+        "500000000000000000",
+        "350000000000000000",
+        "150000000000000000"
+      ],
+      "expected_remainders": null,
+      "expected_tie_break_winners": [],
+      "expected_share_sum": "1000000000000000000"
+    },
+    {
+      "id": "V10_uint256_boundary",
+      "purpose": "Largest dividend that survives 10^18 scaling",
+      "volumes": [
+        "115792089237316195423570985008687907853269984665640564039457",
+        "1",
+        "38597363079105398474523661669562635951089994888546854679819"
+      ],
+      "bonds": [
+        "1000000000000000000000",
+        "1000000000000000000000",
+        "1000000000000000000000"
+      ],
+      "min_bond": "1000000000000000000000",
+      "evaluator_reports": [
+        [
+          "115792089237316195423570985008687907853269984665640564039457",
+          "1",
+          "38597363079105398474523661669562635951089994888546854679819"
+        ],
+        [
+          "115792089237316195423570985008687907853269984665640564039457",
+          "1",
+          "38597363079105398474523661669562635951089994888546854679819"
+        ],
+        [
+          "115792089237316195423570985008687907853269984665640564039457",
+          "1",
+          "38597363079105398474523661669562635951089994888546854679819"
+        ]
+      ],
+      "quorum": 2,
+      "previous_shares": [
+        "333333333333333334",
+        "333333333333333333",
+        "333333333333333333"
+      ],
+      "expected_quorum_volumes": [
+        "115792089237316195423570985008687907853269984665640564039457",
+        "1",
+        "38597363079105398474523661669562635951089994888546854679819"
+      ],
+      "expected_effective_volumes": [
+        "115792089237316195423570985008687907853269984665640564039457",
+        "1",
+        "38597363079105398474523661669562635951089994888546854679819"
+      ],
+      "expected_status": "computed",
+      "expected_shares": [
+        "750000000000000000",
+        "0",
+        "250000000000000000"
+      ],
+      "expected_remainders": [
+        "154389452316421593898094646678250543804359229554187418719277",
+        "1000000000000000000",
+        "154389452316421593898094646678250543804359729554187418719277"
+      ],
+      "expected_tie_break_winners": [
+        2,
+        0
+      ],
+      "expected_share_sum": "1000000000000000000"
+    }
+  ],
+  "limits": [
+    "Candidate parameters are proposals for comparison. None of them is a protocol value.",
+    "On-chain data cannot prove that two addresses have different owners.",
+    "Self-payment cost counts only the network fee. Gas, bonds and penalties are excluded."
+  ],
+  "digest": {
+    "algorithm": "sha256",
+    "canonicalization": "apsidal/canonical-json/v1",
+    "excludes": [
+      "/digest"
+    ],
+    "sha256": "073f2f07596ddc3582b9eb25cf81c69014dc3240a6e183ed4bb14828c629e874"
+  }
+}

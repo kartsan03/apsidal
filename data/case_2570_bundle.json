@@ -1,0 +1,403 @@
+{
+  "schema": "apsidal/case-bundle/v1",
+  "case_id": "rail-2570-operator-declaration",
+  "rail_id": "2570",
+  "captured_at": "2027-01-01T04:31:14Z",
+  "chain_id": 314,
+  "pinned_epoch": 6682346,
+  "quarter": 1,
+  "token": {
+    "symbol": "axlUSDC",
+    "address": "0xeb466342c4d449bc9f53a865d5cb90586f405215",
+    "decimals": 6
+  },
+  "roles": {
+    "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+    "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+    "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+    "token": "0xeb466342c4d449bc9f53a865d5cb90586f405215"
+  },
+  "onchain_proof": {
+    "rpc_endpoint": "https://api.node.glif.io/rpc/v1",
+    "get_rail": {
+      "to": "0x23b1e018f08bb982348b15a86ee926eebf7f4daa",
+      "data": "0x22e440b30000000000000000000000000000000000000000000000000000000000000a0a",
+      "epoch": 6682346,
+      "result": "0x000000000000000000000000eb466342c4d449bc9f53a865d5cb90586f4052150000000000000000000000005b27dbc6efefbb5ba8106fb19433048d60d6878f000000000000000000000000efa4ddbce66b86b821a5a4238552b6f94c61d3fe0000000000000000000000009d4f07b948e87941a4bf4ab335d7a7d854843d750000000000000000000000004f9e434c5842d16f4f9ed92213ba4eb3a6ffc383000000000000000000000000000000000000000000000000000000000001c0290000000000000000000000000000000000000000000000000000000000004ec00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000065b085000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "status": "rpc_verified"
+    },
+    "binding_of": [
+      {
+        "to": "0x0339f205314c8210af7cb075d1a96d012e7896a9",
+        "data": "0x3b24ceaf0000000000000000000000005b27dbc6efefbb5ba8106fb19433048d60d6878f0000000000000000000000009d4f07b948e87941a4bf4ab335d7a7d854843d75",
+        "epoch": 6682346,
+        "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+        "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+        "result": "0x00000000000000000000000097a90f5696be5e3c8d3752c92adac287c2b4484e",
+        "bound_to": "0x97a90f5696be5e3c8d3752c92adac287c2b4484e",
+        "second_argument_role": "operator",
+        "status": "rpc_verified"
+      },
+      {
+        "to": "0x0339f205314c8210af7cb075d1a96d012e7896a9",
+        "data": "0x3b24ceaf0000000000000000000000005b27dbc6efefbb5ba8106fb19433048d60d6878f000000000000000000000000efa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+        "epoch": 6682346,
+        "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+        "operator": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "bound_to": "0x0000000000000000000000000000000000000000",
+        "second_argument_role": "payee",
+        "status": "rpc_verified"
+      }
+    ]
+  },
+  "declarations": [
+    {
+      "ref": "launch",
+      "commit": "14fa0a7716d72b1fafdbb2562be9394bf01430b2",
+      "commit_time": "2026-11-24T21:10:21Z",
+      "path": "docs/quarterly-reports/FIL GTM Activation Report.md",
+      "url": "https://github.com/filecoin-project/Solstice-Governance/blob/14fa0a7716d72b1fafdbb2562be9394bf01430b2/docs/quarterly-reports/FIL%20GTM%20Activation%20Report.md",
+      "git_blob_sha1": "ea65e1581ae1e94e587d8555fac17ccfbc9b9d07",
+      "sha256": "3e1ee3b23f360e6c2edc292b0fa3adb7ff15f418ffc6fbcf18bdf136d6c36095",
+      "declared_payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "declared_operator": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "matches_onchain_operator": false,
+      "registry_page": {
+        "path": "docs/05-orchestrator-registry.md",
+        "commit": "14fa0a7716d72b1fafdbb2562be9394bf01430b2",
+        "declared_payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+        "declared_operator": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe"
+      },
+      "status": "archived_historical"
+    },
+    {
+      "ref": "main",
+      "commit": "5235738d62648cde24cccd49dd23f1129764ddbd",
+      "commit_time": "2026-11-17T15:45:33Z",
+      "path": "docs/quarterly-reports/FIL GTM Activation Report.md",
+      "url": "https://github.com/filecoin-project/Solstice-Governance/blob/5235738d62648cde24cccd49dd23f1129764ddbd/docs/quarterly-reports/FIL%20GTM%20Activation%20Report.md",
+      "git_blob_sha1": "4c7615e21b8a47955fd3202eddf444a571955aed",
+      "sha256": "e809ad57097531dd58d6e8833b35759c46a05f60451f47e44b21d0f88ab08bc8",
+      "declared_payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "declared_operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "matches_onchain_operator": true,
+      "registry_page": null,
+      "status": "archived_historical"
+    }
+  ],
+  "correction": {
+    "number": 28,
+    "url": "https://github.com/filecoin-project/Solstice-Governance/pull/28",
+    "base": "main",
+    "merged_at": "2026-11-17T15:45:33Z",
+    "merge_commit": "5235738d62648cde24cccd49dd23f1129764ddbd",
+    "status": "archived_historical"
+  },
+  "binding_event": {
+    "event": "BindingDeclared",
+    "tx_hash": "0x5e6ffae89d5cba1d03f9aa9c5efbb5e9d994f5e998d04491b17dd9a0dde2c467",
+    "message_cid": "bafy2bzacedd5gwcvt2ldci2tnli5sy5or75n4stvjbcp3nfexhctrjoy2ek2i",
+    "epoch": 6534506,
+    "utc": "2026-11-10T20:13:00Z",
+    "topics": [
+      "0xab1e5847d862c8574e05f63df2d6790a108511601fa8e6baffda37ada8af7be0",
+      "0x0000000000000000000000005b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "0x0000000000000000000000009d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "0x00000000000000000000000097a90f5696be5e3c8d3752c92adac287c2b4484e"
+    ],
+    "orchestrator": "0x97a90f5696be5e3c8d3752c92adac287c2b4484e",
+    "source": "https://filfox.info/api/v1",
+    "status": "archived_historical"
+  },
+  "payments": [
+    {
+      "tx_hash": "0xcfc033226f77c47e2efe1e9601180adc78cdafe228ec5cec3d58faba97151d71",
+      "log_index": 2,
+      "epoch": 6479538,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2310756789",
+      "net_payee_base_units": "2299203005",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "11553784",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-10-22T18:09:00Z",
+      "before_binding": true
+    },
+    {
+      "tx_hash": "0x48b28607dfdee57093ea6f01a3a1b7658d915d809c19b0fc1d45f910c36391cb",
+      "log_index": 10,
+      "epoch": 6499618,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2303528862",
+      "net_payee_base_units": "2292011217",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "11517645",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-10-29T17:29:00Z",
+      "before_binding": true
+    },
+    {
+      "tx_hash": "0x85ff8221bdd7ba4599034eb7ec7c8aff21b87e1bcd31ecff457835ed1028afe5",
+      "log_index": 69,
+      "epoch": 6511205,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "1328676549",
+      "net_payee_base_units": "1322033166",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "6643383",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-11-02T18:02:30Z",
+      "before_binding": true
+    },
+    {
+      "tx_hash": "0xe633f01ce8316a9113bbd01827b458b3403df8fc172daa3ebd73e6c5d59f8134",
+      "log_index": 85,
+      "epoch": 6519868,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "991029102",
+      "net_payee_base_units": "986073956",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "4955146",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-11-05T18:14:00Z",
+      "before_binding": true
+    },
+    {
+      "tx_hash": "0x56b88f582c9d954b6175a3df1c828663d2bfb4829eeb1b87df1db7d15dd62029",
+      "log_index": 38,
+      "epoch": 6540097,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2323721166",
+      "net_payee_base_units": "2312102560",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "11618606",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-11-12T18:48:30Z",
+      "before_binding": false
+    },
+    {
+      "tx_hash": "0x7444bcc2b5c6729768e80aa4ab36d3f2b0a8907d10ef8fd8269547653b5a6a0c",
+      "log_index": 51,
+      "epoch": 6560077,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2292400149",
+      "net_payee_base_units": "2280938148",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "11462001",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-11-19T17:18:30Z",
+      "before_binding": false
+    },
+    {
+      "tx_hash": "0x4abade4231d8eefb0b1e807564644df12ba03d3008b82595f5d4025d9a93bafc",
+      "log_index": 42,
+      "epoch": 6594317,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "3813936147",
+      "net_payee_base_units": "3794866466",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "19069681",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-12-01T14:38:30Z",
+      "before_binding": false
+    },
+    {
+      "tx_hash": "0xb3b00ca97e26749adf41e4b9b7ff4f74485d7d6b27f5d3c348cce96940121bb9",
+      "log_index": 5,
+      "epoch": 6612289,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2176638588",
+      "net_payee_base_units": "2165755395",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "10883193",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-12-07T20:24:30Z",
+      "before_binding": false
+    },
+    {
+      "tx_hash": "0x7d8154f2afe102325f4100aaf6e52ecc66fe882b980ff36f3418b54329f3a2c2",
+      "log_index": 7,
+      "epoch": 6623779,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "1317892023",
+      "net_payee_base_units": "1311302562",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "6589461",
+      "status": "indexer_only",
+      "explorer_match": true,
+      "utc": "2026-12-11T20:09:30Z",
+      "before_binding": false
+    },
+    {
+      "tx_hash": "0xcbc67de39a97351866e2842a293fdd48a4f8b4eddd708e0deb0c1561f5fdafec",
+      "log_index": 101,
+      "epoch": 6643415,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2253507018",
+      "net_payee_base_units": "2242239482",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "11267536",
+      "status": "rpc_verified",
+      "explorer_match": true,
+      "utc": "2026-12-18T15:47:30Z",
+      "before_binding": false
+    },
+    {
+      "tx_hash": "0xd278c52689dc264eaa51c7be770659375c0b08d52621995611d484e617b78363",
+      "log_index": 16,
+      "epoch": 6664331,
+      "payer": "0x5b27dbc6efefbb5ba8106fb19433048d60d6878f",
+      "operator": "0x9d4f07b948e87941a4bf4ab335d7a7d854843d75",
+      "payee": "0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe",
+      "gross_base_units": "2399901222",
+      "net_payee_base_units": "2387901715",
+      "operator_commission_base_units": "0",
+      "network_fee_base_units": "11999507",
+      "status": "rpc_verified",
+      "explorer_match": true,
+      "utc": "2026-12-25T22:05:30Z",
+      "before_binding": false
+    }
+  ],
+  "payment_index": [
+    {
+      "key": "0xcfc033226f77c47e2efe1e9601180adc78cdafe228ec5cec3d58faba97151d71:2",
+      "sha256": "0421fe0f42245e9d6926bdbc9b301223c2ed0ed6c15c93829ae54a459e3b4f3f"
+    },
+    {
+      "key": "0x48b28607dfdee57093ea6f01a3a1b7658d915d809c19b0fc1d45f910c36391cb:10",
+      "sha256": "a2b2c4e2ded54707371c67e16380e5dd3af4bb8f5fe7afe4048b95b0cb9c5735"
+    },
+    {
+      "key": "0x85ff8221bdd7ba4599034eb7ec7c8aff21b87e1bcd31ecff457835ed1028afe5:69",
+      "sha256": "e3d19a56c6f411bc85ba9a8348eae348c8c575cb719ae8182924545303a9e949"
+    },
+    {
+      "key": "0xe633f01ce8316a9113bbd01827b458b3403df8fc172daa3ebd73e6c5d59f8134:85",
+      "sha256": "ffba75d5b843503a8d273aaddde8e61cebc03d4cd422e2993a1f3dfc15d0df12"
+    },
+    {
+      "key": "0x56b88f582c9d954b6175a3df1c828663d2bfb4829eeb1b87df1db7d15dd62029:38",
+      "sha256": "eb65df347a4243b330edcd2e96bf039438211d2d4cd9d582e9fe02ed4b8a0530"
+    },
+    {
+      "key": "0x7444bcc2b5c6729768e80aa4ab36d3f2b0a8907d10ef8fd8269547653b5a6a0c:51",
+      "sha256": "1e962375a33f445f4db5fdb2894834f1a7ae66f03165503804d08dc1f9143beb"
+    },
+    {
+      "key": "0x4abade4231d8eefb0b1e807564644df12ba03d3008b82595f5d4025d9a93bafc:42",
+      "sha256": "e9e239f66fcff4ccb47be75b0fafc4afd4183f339fefd64d0814597b1baacec9"
+    },
+    {
+      "key": "0xb3b00ca97e26749adf41e4b9b7ff4f74485d7d6b27f5d3c348cce96940121bb9:5",
+      "sha256": "e9a5f3a3252f5f667b1a766d30d532eb43daca52b0651d50608acaf8c572cd5f"
+    },
+    {
+      "key": "0x7d8154f2afe102325f4100aaf6e52ecc66fe882b980ff36f3418b54329f3a2c2:7",
+      "sha256": "f472c76bf1d3fb7a85e45b0d159327000b22ad4ceee75654075e23412a05fe71"
+    },
+    {
+      "key": "0xcbc67de39a97351866e2842a293fdd48a4f8b4eddd708e0deb0c1561f5fdafec:101",
+      "sha256": "692fd715d0ec8009a25efa0fad2f705c9095de3b6ff7c46a6735539bd7f0542e"
+    },
+    {
+      "key": "0xd278c52689dc264eaa51c7be770659375c0b08d52621995611d484e617b78363:16",
+      "sha256": "7c7a8d6605d70eb2717826bc19529fd0aa093a7c21ad1d70eb5ed2bb523f6086"
+    }
+  ],
+  "totals": {
+    "payment_count": 11,
+    "gross_base_units": "23511987615",
+    "network_fee_base_units": "117559943",
+    "before_binding_count": 4,
+    "before_binding_gross_base_units": "6933991302",
+    "after_binding_count": 7,
+    "after_binding_gross_base_units": "16577996313"
+  },
+  "quarter_rail_totals": [
+    {
+      "rail_id": "3572",
+      "payment_count": 3,
+      "gross_base_units": "79278743720"
+    },
+    {
+      "rail_id": "2570",
+      "payment_count": 11,
+      "gross_base_units": "23511987615"
+    },
+    {
+      "rail_id": "3580",
+      "payment_count": 844,
+      "gross_base_units": "1232629970"
+    },
+    {
+      "rail_id": "3546",
+      "payment_count": 1,
+      "gross_base_units": "194522614"
+    },
+    {
+      "rail_id": "3559",
+      "payment_count": 90,
+      "gross_base_units": "8649804"
+    }
+  ],
+  "scenarios": {
+    "full_q1": {
+      "gross_base_units": "104226533723",
+      "status": "indexer_only",
+      "normative": true,
+      "rpc_verified_gross_base_units": "58460259316",
+      "rule": "FIP-0118 section 2.2 back-cover: a registration before the cutoff also covers the pair's unbound past inside the same quarter."
+    },
+    "post_binding_only": {
+      "gross_base_units": "97292542421",
+      "status": "scenario_model",
+      "normative": false,
+      "rule": "Counts rail 2570 only from the registration epoch. Shown to size a common join error."
+    },
+    "exclude_rail_2570": {
+      "gross_base_units": "80714546108",
+      "status": "scenario_model",
+      "normative": false,
+      "rule": "Removes rail 2570 entirely, as a match on the declared launch operator would."
+    }
+  },
+  "objection_markdown": "# Declaration discrepancy: operator of rail 2570\n\nReport type: community report under runbook section 4.4.4, for the evidence process in 4.4.2 and 4.4.5.\nQuarter: 1. Chain id: 314. State read at epoch 6682346.\n\n## Pair and claim\n\n- Payer: `0x5b27dbc6efefbb5ba8106fb19433048d60d6878f`\n- Operator returned by `getRail`: `0x9d4f07b948e87941a4bf4ab335d7a7d854843d75`\n- Payee returned by `getRail`: `0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe`\n- Orchestrator bound to (payer, operator): `0x97a90f5696be5e3c8d3752c92adac287c2b4484e`\n\nThe declaration and the on-chain rail name different operators on at least one published branch.\n\n| Branch | Commit | Declared operator | Matches getRail |\n| :-- | :-- | :-- | :-- |\n| `launch` | `14fa0a7716d7` | `0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe` | no, this is the payee |\n| `main` | `5235738d6264` | `0x9d4f07b948e87941a4bf4ab335d7a7d854843d75` | yes |\n\nPull request #28 corrected `main` on 2026-11-17T15:45:33Z.\n\n## Affected payments\n\nThe pair was registered at epoch 6534506 (2026-11-10T20:13:00Z), transaction `0x5e6ffae89d5cba1d03f9aa9c5efbb5e9d994f5e998d04491b17dd9a0dde2c467`. 4 of 11 payments on this rail settled earlier and total 6,933.991302 axlUSDC.\n\n| Epoch | Transaction | Log | Gross amount | Evidence |\n| --: | :-- | --: | --: | :-- |\n| 6479538 | `0xcfc033226f77c47e2efe1e9601180adc78cdafe228ec5cec3d58faba97151d71` | 2 | 2,310.756789 | indexer_only, explorer match |\n| 6499618 | `0x48b28607dfdee57093ea6f01a3a1b7658d915d809c19b0fc1d45f910c36391cb` | 10 | 2,303.528862 | indexer_only, explorer match |\n| 6511205 | `0x85ff8221bdd7ba4599034eb7ec7c8aff21b87e1bcd31ecff457835ed1028afe5` | 69 | 1,328.676549 | indexer_only, explorer match |\n| 6519868 | `0xe633f01ce8316a9113bbd01827b458b3403df8fc172daa3ebd73e6c5d59f8134` | 85 | 991.029102 | indexer_only, explorer match |\n\nFIP-0118 section 2.2 lets a timely registration cover the pair's unbound past in the same quarter, so these payments count for the registrant.\n\n## Reconciliation\n\n| Reading | Quarter total | Status |\n| :-- | --: | :-- |\n| FIP-0118 back-cover applied | 104,226.533723 | indexer_only |\n| Only from the registration epoch | 97,292.542421 | scenario_model |\n| Rail excluded | 80,714.546108 | scenario_model |\n\n## Requested action\n\n1. Update the operator address on the stale branch to the on-chain value, or state why it differs.\n2. Confirm that the quarterly recomputation uses the on-chain operator and the back-cover rule.\n3. Record the outcome and reason on this issue, as section 4.4.2 describes.\n\n## Scope\n\nThe on-chain binding already names the operator returned by `getRail`. This report concerns published documentation. It does not dispute the validity of any payment and makes no statement about intent.\n\n## Reproduce\n\n```text\npython3 -m apsidal verify --bundle data/case_2570_bundle.json\neth_call to=0x23b1e018f08bb982348b15a86ee926eebf7f4daa data=0x22e440b30000000000000000000000000000000000000000000000000000000000000a0a block=0x65f6ea\neth_call to=0x0339f205314c8210af7cb075d1a96d012e7896a9 data=0x3b24ceaf0000000000000000000000005b27dbc6efefbb5ba8106fb19433048d60d6878f0000000000000000000000009d4f07b948e87941a4bf4ab335d7a7d854843d75 block=0x65f6ea\n```\n",
+  "digest": {
+    "algorithm": "sha256",
+    "canonicalization": "apsidal/canonical-json/v1",
+    "excludes": [
+      "/digest"
+    ],
+    "sha256": "883b5e56e392178f80a3851f69f02d358763ed312f5ee6fdf8695f8d17e793f3"
+  }
+}
