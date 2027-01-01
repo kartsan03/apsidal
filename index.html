@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F6F1">
+  <meta name="description" content="Read any Filecoin Pay rail from mainnet, check its payer and operator roles, and sign a dispute off-chain. Includes an archived Q1 snapshot with SHA-256 digests.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Apsidal — Filecoin Pay &amp; SRA Verification</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23F6F6F1' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23E84D1C' d='M8 3h22l-6 8H2zM2 12h22l6 8H8zM8 21h22l-6 8H2z'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/JetBrainsMono-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the dashboard</a>
+
+  <header class="top" id="top">
+    <a class="brand" href="#top" aria-label="Apsidal, back to top">
+      <svg aria-hidden="true" viewBox="0 0 32 28"><path d="M8 0h24l-6 8.4H2zM2 9.8h24l6 8.4H8zM8 19.6h24L26 28H2z"/></svg>
+      <span>Apsidal</span>
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="strip" id="site-nav" aria-label="Main">
+      <a href="#/q1">Live ledger</a><a href="#/inspector">Rail inspector</a><a href="#/mechanisms">Mechanisms</a><a href="#/verify">Verify</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="rpc-pill" id="rpc-pill"><i></i><span>RPC: Mainnet 314</span><b id="rpc-epoch">Snapshot</b></button>
+      <div id="wallet-slot"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="type">[ Filecoin Pay · Chain ID 314 ]</span><i class="block"></i></p>
+        <h1 id="hero-title">Audit any Filecoin Pay rail <br>and SRA reward live.</h1>
+        <p class="sub">Query mainnet, compare payer and operator roles, and sign a dispute with your wallet.
+          <b data-fact="totals">Archived Q1 payments, checked row by row</b></p>
+        <form class="hero-bar" id="hero-query" novalidate>
+          <label class="sr" for="hero-ask">Rail ID or 0x address</label>
+          <input id="hero-ask" type="text" placeholder="Enter Rail ID (e.g. 2570, 3572, 2925) or 0x address" maxlength="42" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <button type="submit" class="btn solid"><span class="roll" data-t="Inspect live">Inspect live</span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15M10.5 .8 15 5l-4.5 4.2"/></svg></button>
+        </form>
+        <p class="hero-note" id="hero-note" role="status"></p>
+        <div class="presets-row" role="group" aria-label="Quick queries"><button type="button" data-hero="2570">Rail 2570 · Role diff</button><button type="button" data-hero="3572" data-fact="rail3572">Rail 3572</button><button type="button" data-hero="2925">Rail 2925 · Live RPC</button><a href="#/q1">Q1 mainnet ledger</a></div>
+      </div>
+    </section>
+
+    <section class="posters" aria-label="Product">
+      <article class="poster">
+        <div class="poster-copy">
+          <h2>Live Rail &amp; Role Verification</h2>
+          <p>Query any Filecoin Pay rail against GLIF RPC, inspect payer/operator bindings, and export signed disputes.</p>
+          <a class="btn paper" href="#/inspector"><span class="roll" data-t="Open rail inspector">Open rail inspector</span></a>
+        </div>
+        <canvas id="art-field" aria-hidden="true"></canvas>
+      </article>
+      <article class="poster flip">
+        <canvas id="art-stack" aria-hidden="true"></canvas>
+        <div class="poster-copy">
+          <h2>Q1 Mainnet Stress &amp; Concentration</h2>
+          <p data-fact="stress">Live reconciliation of every Q1 payment. Drop the top payer and test the $3,500 Q2 gate in real time.</p>
+          <a class="btn paper" href="#/q1"><span class="roll" data-t="Open live ledger">Open live ledger</span></a>
+        </div>
+      </article>
+      <article class="poster">
+        <div class="poster-copy">
+          <h2>Phase 2 Rules &amp; Zero-Wei EVM</h2>
+          <p data-fact="rules">Compare 4 candidate metrics on live Q1 and adversarial models, from raw volume to the bonded hybrid.</p>
+          <a class="btn paper" href="#/mechanisms" data-act="rules"><span class="roll" data-t="Compare rules">Compare rules</span></a>
+        </div>
+        <canvas id="art-bench" aria-hidden="true"></canvas>
+      </article>
+    </section>
+
+    <section class="workbench" id="workbench" aria-labelledby="bench-title">
+      <div class="intro">
+        <h2 id="bench-title">Change one input.<br>Watch the total move.</h2>
+        <p>The dashboard opens on an archived snapshot, so every figure can be reproduced. Sync it with mainnet, query a rail or check a receipt of your own.</p>
+      </div>
+      <div class="chassis" id="chassis">
+        <div class="command">
+          <p class="eyebrow">[ Filecoin mainnet · Epoch <span id="bench-epoch">…</span> ]<i class="block"></i></p>
+          <p class="feed" id="feed" role="status">Checking snapshot digests</p>
+          <div class="sync"><button type="button" class="btn ghost" id="pinned" hidden><span class="roll" data-t="Pinned snapshot">Pinned snapshot</span></button><button type="button" class="btn solid" id="sync" disabled>Sync live mainnet</button></div>
+        </div>
+        <div class="rail">
+          <nav class="index" aria-label="Dashboard views">
+            <a href="#/q1"><b>01</b><span>Live ledger</span></a>
+            <a href="#/inspector"><b>02</b><span>Rail inspector</span></a>
+            <a href="#/mechanisms"><b>03</b><span>Mechanisms</span></a>
+            <a href="#/verify"><b>04</b><span>Verify</span></a>
+          </nav>
+          <div class="payments">
+            <p><strong id="matrix-title">Q1 payments</strong><span id="matrix-note">One dot each, in block order</span></p>
+            <canvas id="payment-matrix" role="img" aria-label="Q1 payments in block order"></canvas>
+            <ul><li><i class="rpc"></i>GLIF logs <b id="matrix-rpc">…</b></li><li><i class="index-only"></i>Filfox <b id="matrix-index">…</b></li><li hidden><i class="fresh"></i>New, indexer <b id="matrix-new">0</b></li></ul>
+          </div>
+        </div>
+        <div class="view" id="content" tabindex="-1">
+          <p class="loading">Checking snapshot digests…</p>
+          <noscript>Enable JavaScript to check receipts in this browser.</noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" id="proof" aria-label="Proof">
+      <article class="card">
+        <canvas id="art-vault" aria-hidden="true"></canvas>
+        <div>
+          <h2>Independent RPC Proof</h2>
+          <p data-fact="proof">GLIF logs are matched up to the pinned epoch. Filfox records cover what the node has pruned.</p>
+          <ul><li data-fact="sources">GLIF and Filfox verified</li><li>No external request on page load</li></ul>
+        </div>
+      </article>
+      <article class="card">
+        <canvas id="art-blocks" aria-hidden="true"></canvas>
+        <div>
+          <h2>Zero-Float Canonical SDK</h2>
+          <p>Amounts stay integers from the chain log to the digest. Python and JavaScript hash the same bytes.</p>
+          <ul><li>Byte-exact Python/JS SHA-256</li><li>100% BigInt base-unit math</li></ul>
+        </div>
+      </article>
+      <article class="card">
+        <canvas id="art-path" aria-hidden="true"></canvas>
+        <div>
+          <h2>EVM Coordinator &amp; Spec</h2>
+          <p>A two-of-three vote with bonded challenges. Ten reference vectors match the Python model to the wei.</p>
+          <ul><li>Solidity 0.8.33 · 0 wei diff</li><li>256 seeded EVM property tests</li></ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Apsidal · Apache-2.0 · Chain ID 314 · Read-only, no transactions</p>
+    <nav aria-label="Footer"><a href="#/q1">Live ledger</a><a href="#/inspector">Rail inspector</a><a href="#/mechanisms">Mechanisms</a><a href="#/verify">Verify</a><a href="#top">Top</a></nav>
+  </footer>
+
+  <dialog id="wallet-dialog" aria-labelledby="wallet-title">
+    <header><h2 id="wallet-title">Connect a wallet</h2><button type="button" id="wallet-close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg></button></header>
+    <div id="wallet-body"></div>
+    <p class="fine">Reads and off-chain signatures only. This app has no transaction call.</p>
+  </dialog>
+</body>
+</html>
