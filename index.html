@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#content">Skip to the dashboard</a>
 
-  <header class="top" id="top">
+  <header class="top">
     <a class="brand" href="#top" aria-label="Apsidal, back to top">
       <svg aria-hidden="true" viewBox="0 0 32 28"><path d="M8 0h24l-6 8.4H2zM2 9.8h24l6 8.4H8zM8 19.6h24L26 28H2z"/></svg>
       <span>Apsidal</span>
@@ -136,9 +136,101 @@
   </main>
 
   <footer class="foot">
-    <p>Apsidal · Apache-2.0 · Chain ID 314 · Read-only, no transactions</p>
-    <nav aria-label="Footer"><a href="#/q1">Live ledger</a><a href="#/inspector">Rail inspector</a><a href="#/mechanisms">Mechanisms</a><a href="#/verify">Verify</a><a href="#top">Top</a></nav>
+    <div class="foot-directory">
+      <div class="foot-identity">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 32 28"><path d="M8 0h24l-6 8.4H2zM2 9.8h24l6 8.4H8zM8 19.6h24L26 28H2z"/></svg>
+          <span>Apsidal</span>
+        </div>
+        <p>Independent Filecoin Pay and Service Rewards Actor verification. Read-only mainnet inspection and off-chain EIP-191 attestations.</p>
+        <div class="foot-status">MAINNET 314 · EPOCH <span id="foot-epoch">6,682,346</span> · APACHE-2.0</div>
+      </div>
+      <nav aria-labelledby="foot-explorer">
+        <h2 id="foot-explorer">Explorer</h2>
+        <a href="#/q1">Live ledger</a>
+        <a href="#/inspector">Rail inspector</a>
+        <a href="#/mechanisms">Phase 2 mechanisms</a>
+        <a href="#/verify">Receipt verifier</a>
+      </nav>
+      <nav aria-labelledby="foot-protocol">
+        <h2 id="foot-protocol">Protocol</h2>
+        <a href="https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0118.md" target="_blank" rel="noopener noreferrer">FIP-0118 (Solstice)</a>
+        <a href="https://filecoin.blockscout.com/address/0x23b1e018f08bb982348b15a86ee926eebf7f4daa" target="_blank" rel="noopener noreferrer">FilecoinPayV1</a>
+        <a href="https://filecoin.blockscout.com/address/0x0339f205314c8210af7cb075d1a96d012e7896a9" target="_blank" rel="noopener noreferrer">SRA Contract</a>
+        <a href="https://github.com/filecoin-project/Solstice-Governance" target="_blank" rel="noopener noreferrer">Solstice Governance</a>
+      </nav>
+      <nav aria-labelledby="foot-developers">
+        <h2 id="foot-developers">Developers</h2>
+        <a href="https://github.com/kartsan03/apsidal" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/kartsan03/apsidal/blob/main/SPEC_AND_API_CONTRACT.md" target="_blank" rel="noopener noreferrer">API &amp; Data Contract</a>
+        <a href="https://github.com/kartsan03/apsidal/blob/main/spec/RFP4_PHASE2_SPECIFICATION.md" target="_blank" rel="noopener noreferrer">Phase 2 Specification</a>
+        <a href="https://github.com/kartsan03/apsidal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
+      </nav>
+      <nav aria-labelledby="foot-trust">
+        <h2 id="foot-trust">Trust &amp; Legal</h2>
+        <button type="button" data-legal="privacy">Privacy Policy</button>
+        <button type="button" data-legal="terms">Terms &amp; Disclaimer</button>
+        <button type="button" data-legal="security">Security &amp; Architecture</button>
+        <button type="button" data-legal="sources">Data Sources</button>
+      </nav>
+    </div>
+    <div class="foot-art">
+      <canvas id="art-footer" aria-hidden="true"></canvas>
+      <span class="sr-only">Apsidal</span>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2027 Apsidal · Apache-2.0</p>
+      <p>Read-only · Zero telemetry · Chain ID 314</p>
+      <nav aria-label="Legal and page navigation">
+        <button type="button" data-legal="privacy">Privacy</button>
+        <button type="button" data-legal="terms">Terms</button>
+        <button type="button" data-legal="security">Security</button>
+        <a href="#top">Back to top <span>↑</span></a>
+      </nav>
+    </div>
   </footer>
+
+  <dialog id="legal-dialog" aria-labelledby="legal-title">
+    <header>
+      <div>
+        <p class="legal-kicker">Apsidal · Trust &amp; Legal</p>
+        <h2 id="legal-title"></h2>
+      </div>
+      <button type="button" id="legal-close" aria-label="Close" autofocus>×</button>
+    </header>
+    <article id="legal-privacy" hidden>
+      <h3>On page load</h3>
+      <p>Apsidal makes no third-party requests on page load. It uses no cookies, analytics, ads or telemetry trackers.</p>
+      <h3>Live requests</h3>
+      <p>Syncing mainnet or querying a rail sends read-only requests from your browser. Connecting a wallet or watching an address also triggers a balance check. GLIF, dRPC, the FPV Indexer, the Filecoin API or your chosen RPC can see your IP address and the data you request.</p>
+      <h3>On this device</h3>
+      <p>Connecting a wallet or watching an address saves only the public address in <code>localStorage</code> under <code>apsidal.account</code>. This tab remembers your wallet choice across reloads. Disconnecting clears both.</p>
+    </article>
+    <article id="legal-terms" hidden>
+      <h3>License and warranty</h3>
+      <p>Apsidal is open-source software licensed under Apache-2.0. It is provided “as is” without warranty.</p>
+      <h3>Read-only research</h3>
+      <p>The explorer verifies public data. It has no transaction-submission calls or mainnet payout authority. It never requests funds or token approvals.</p>
+      <h3>Interpreting the results</h3>
+      <p>Single-payer concentration and <code>payer == operator</code> reflect public on-chain address equality only. Neither establishes common ownership, control or intent. Nothing here is financial, legal or security-audit advice.</p>
+    </article>
+    <article id="legal-security" hidden>
+      <h3>Static client</h3>
+      <p>Apsidal runs in your browser without third-party CDNs. It serves Geist and JetBrains Mono locally as WOFF2 files. All base-unit accounting uses <code>BigInt</code> integers.</p>
+      <h3>Off-chain signatures</h3>
+      <p>The only signing request is EIP-191 <code>personal_sign</code>. Your browser verifies signatures locally using a pure JavaScript implementation of secp256k1 <code>ecrecover</code> with strict low-s validation.</p>
+      <h3>Independent verification</h3>
+      <p>You can reproduce all four snapshot digests offline with the Python CLI and the SDK’s canonical SHA-256 encoding.</p>
+    </article>
+    <article id="legal-sources" hidden>
+      <h3>Pinned snapshot</h3>
+      <p>The default view shows Filecoin mainnet on January 1, 2027 at epoch 6,682,346. The 949 counted Q1 payments total 104,226.533723 axlUSDC.</p>
+      <h3>Payment checks</h3>
+      <p>GLIF <code>eth_getLogs</code> matched 847 payments directly. Filfox matched the remaining 102, with 0 discrepancies across the listed payments.</p>
+      <h3>Live and historical coverage</h3>
+      <p>Live rail lookups use GLIF RPC with automatic dRPC fallback. Separate checks use Filecoin Blockscout for logs before GLIF’s retained window. A full-quarter replay using ChainSafe Forest archival snapshots is planned to reduce reliance on hosted services.</p>
+    </article>
+  </dialog>
 
   <dialog id="wallet-dialog" aria-labelledby="wallet-title">
     <header><h2 id="wallet-title">Connect a wallet</h2><button type="button" id="wallet-close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg></button></header>

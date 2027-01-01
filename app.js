@@ -1,6 +1,6 @@
 import {bundleDigest, compareMechanisms, recomputeQ1, verifyReceipt} from './verifyReceipt.mjs';
 import {bar, delayPlot, fil, fixed, gateScale, ledgerPlot, percent, railPlot, shareDots, stamp} from './charts.js';
-import {addressField, bench, blocks, ledgerStack, nodePath, paymentMatrix, receiptWave, vault} from './art.js';
+import {addressField, apsidalMonument, bench, blocks, ledgerStack, nodePath, paymentMatrix, receiptWave, vault} from './art.js';
 import {$, addr, button, calm, date, esc, grid, heading, isAddress, label, num, roll, save, short, time, toggle} from './ui.js';
 import {PAY, SELECTORS, SRA, syncLedger} from './rpc.js';
 import {createInspector, desk, parseQuery, split} from './inspector.js';
@@ -91,6 +91,7 @@ function paintFeed(problem = '') {
   $('#sync').disabled = syncing;
   $('#pinned').hidden = !live;
   $('#bench-epoch').textContent = num(epoch);
+  $('#foot-epoch').textContent = num(epoch);
   paintPill();
 }
 // The pill names the newest epoch this page has read from mainnet, in the ledger or the inspector.
@@ -551,7 +552,33 @@ function reportHtml(report,value,signature) {
     <p class="aside">This check compares the embedded RPC results with the rest of the file. It cannot authenticate the RPC source.</p>`;
 }
 
+function legalDialog() {
+  const dialog = $('#legal-dialog');
+  let opener;
+  for (const button of document.querySelectorAll('.foot [data-legal]')) {
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls',dialog.id);
+    button.onclick = () => {
+      opener = button;
+      const key = button.dataset.legal;
+      $('#legal-title').textContent = $(`.foot-directory [data-legal="${key}"]`).textContent;
+      for (const article of dialog.querySelectorAll('article')) article.hidden = article.id !== 'legal-' + key;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    };
+  }
+  $('#legal-close').onclick = () => dialog.close();
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const b = dialog.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener.focus({preventScroll:true}));
+}
+
 // Page furniture and artwork start before the data arrives.
+legalDialog();
+apsidalMonument($('#art-footer'));
 receiptWave($('#wave'));
 ledgerStack($('#art-stack'));
 addressField($('#art-field'),'0xefa4ddbce66b86b821a5a4238552b6f94c61d3fe','0x9d4f07b948e87941a4bf4ab335d7a7d854843d75');

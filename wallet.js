@@ -44,13 +44,30 @@ function discover() {
 
 const reason = error => error?.code === 4001 ? 'Request declined in the wallet.' :
   error?.code === -32002 ? 'The wallet already has a request open. Finish it there first.' : 'Wallet error: ' + String(error?.message ?? error).slice(0,140);
-function remember() {
+// Persist only the public address. A new tab without a provider selection can
+// watch that address, but must never promote it to a signing wallet by itself.
+function remember({mode, address, rdns, name} = wallet) {
   try {
-    if (wallet.mode) localStorage.setItem(STORE,JSON.stringify({mode:wallet.mode, address:wallet.address, rdns:wallet.rdns, name:wallet.name}));
+    if (mode) localStorage.setItem(STORE,address);
     else localStorage.removeItem(STORE);
+    if (mode === 'wallet') sessionStorage.setItem(STORE,JSON.stringify({address, rdns, name}));
+    else sessionStorage.removeItem(STORE);
   } catch { /* storage can be blocked */ }
 }
-function recall() { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } }
+function recall() {
+  try {
+    let address = localStorage.getItem(STORE);
+    if (address?.startsWith('{')) {
+      const previous = JSON.parse(address);
+      if (!validAccount(previous.address) || !['wallet','watch'].includes(previous.mode)) return null;
+      remember(previous);
+      address = previous.address;
+    }
+    if (!validAccount(address)) return null;
+    const choice = JSON.parse(sessionStorage.getItem(STORE));
+    return choice?.address === address ? {...choice, mode:'wallet'} : {mode:'watch', address};
+  } catch { return null; }
+}
 // Restore only an account that this provider still exposes to this origin.
 async function restore() {
   const last = recall();
