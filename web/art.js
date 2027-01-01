@@ -1,5 +1,5 @@
 // Canvas artwork. Every scene is drawn from primitives on a fixed grid of marks.
-const RED = '#E84D1C', CREAM = '#FCEBD2', AMBER = '#F5B841';
+const RED = '#E84D1C', CREAM = '#FCEBD2', AMBER = '#F5B841', GRAPHITE = '#3A3934';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const TAU = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -236,9 +236,9 @@ export function addressField(canvas, listed, onchain) {
 // bands and both apsides. Project its long axis on a slight incline.
 function orbitPlate(w, h) {
   const a = .46 * w, b = .405 * h, e = .54, focus = w / 2 - a * e, tilt = .42 * h / w;
-  const path = (angle, scale = 1) => {
-    const x = focus + a * scale * (e + Math.cos(angle));
-    return [x, h / 2 + b * scale * Math.sin(angle) - tilt * (x - w / 2)];
+  const path = angle => {
+    const x = focus + a * (e + Math.cos(angle));
+    return [x, h / 2 + b * Math.sin(angle) - tilt * (x - w / 2)];
   };
   // Solve the ellipse equation for scale at a given glyph center.
   const contour = (x, y) => {
@@ -258,9 +258,9 @@ function surface(w, h) {
 }
 
 // Each stamp occupies whole pixels on the 2x source. Measure the actual ink
-// of each character so that the middle dot and the @ share a center.
-function monumentAtlas(cw, ch) {
-  const chars = '·:-=+*#@', colors = ['#3A3934', RED, CREAM];
+// of each character so that the dash and the @ share a center.
+function monumentAtlas(cw, ch, colors = [GRAPHITE, RED, CREAM]) {
+  const chars = '-:=+*#@';
   const g = surface(cw * chars.length, ch * colors.length);
   g.font = `800 ${cw * 1.6}px "JetBrains Mono"`;
   for (const [i, char] of [...chars].entries()) {
@@ -276,27 +276,23 @@ function monumentAtlas(cw, ch) {
     Math.round(2 * x - cw) / 2, Math.round(2 * y - ch) / 2, cw, ch);
 }
 
+// The wordmark and the red orbit that passes behind it. Both are as tall as the monument band.
 function monumentLayers(w, h, orbit) {
   const cw = clamp(Math.round(w / 240), 3, 7), ch = Math.round(cw * 1.32);
-  const stamp = monumentAtlas(cw, ch), field = surface(w, h), word = surface(w, h);
+  const stamp = monumentAtlas(cw, ch), trail = surface(w, h), word = surface(w, h);
   const pitch = w < 640 ? .145 : .095;
-  // Walk each contour at approximately constant screen-space intervals.
-  for (let i = -Math.floor(.87 / pitch); i <= 12; i++) {
-    const scale = 1 + i * pitch;
-    const step = 1 / (w * scale);
-    let remaining = 0, previous = orbit.path(0, scale), n = 0;
-    for (let t = 0; t < TAU; t += step) {
-      const [x, y] = orbit.path(t, scale);
-      remaining -= Math.hypot(x - previous[0], y - previous[1]);
-      previous = [x, y];
-      if (remaining > 0) continue;
-      remaining += cw * 1.15;
-      n++;
-      if (x < -cw || x > w + cw || y < -ch || y > h + ch) continue;
-      field.globalAlpha = i === 0 ? .9 : 1 - .25 * Math.abs(1 - scale);
-      const mark = n % 5 === 0 ? 1 : cw < 5 ? 2 : 0;
-      stamp(field, i === 0 ? (n % 4 ? 2 : 3) : mark, i === 0 ? 1 : 0, x, y);
-    }
+  // Walk the orbit at approximately constant screen-space intervals.
+  const beads = [];
+  let remaining = 0, previous = orbit.path(0);
+  trail.globalAlpha = .9;
+  for (let t = 0; t < TAU; t += 1 / w) {
+    const [x, y] = orbit.path(t);
+    remaining -= Math.hypot(x - previous[0], y - previous[1]);
+    previous = [x, y];
+    if (remaining > 0) continue;
+    remaining += cw * 1.15;
+    beads.push([x, y]);
+    stamp(trail, beads.length % 4 ? 0 : 2, 1, x, y);
   }
 
   const mask = surface(w, h), face = '800 120px Geist', name = 'APSIDAL';
@@ -311,15 +307,21 @@ function monumentLayers(w, h, orbit) {
   const y0 = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
   mask.fillStyle = RED;
   mask.fillText(name, x0, y0);
-  // A black clearance around each letter keeps the orbits out of its edges.
-  field.globalCompositeOperation = 'destination-out';
-  field.globalAlpha = 1;
-  field.drawImage(mask.canvas, 0, 0, w, h);
-  field.setTransform(mask.getTransform());
-  field.font = face;
-  field.letterSpacing = mask.letterSpacing;
-  field.lineWidth = 2 * cw / sx;
-  field.strokeText(name, x0, y0);
+  // The letters with a clearance around them. The orbit and the field both stop there.
+  const letters = (ctx, dy = 0) => {
+    ctx.save();
+    ctx.translate(w / 2, dy + h / 2);
+    ctx.scale(sx, sy);
+    ctx.font = face;
+    ctx.letterSpacing = mask.letterSpacing;
+    ctx.lineWidth = 2 * cw / sx;
+    ctx.fillText(name, x0, y0);
+    ctx.strokeText(name, x0, y0);
+    ctx.restore();
+  };
+  trail.globalCompositeOperation = 'destination-out';
+  trail.globalAlpha = 1;
+  letters(trail);
   const cols = Math.ceil(w / cw), rows = Math.ceil(h / ch);
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const x = w / 2 + (c - (cols - 1) / 2) * cw, y = h / 2 + (r - (rows - 1) / 2) * ch;
@@ -327,7 +329,7 @@ function monumentLayers(w, h, orbit) {
     const ridge = .5 + .5 * Math.cos(TAU * band);
     const grain = hash(r * cols + c);
     const density = ridge * .25 + grain * .25 + .5 * (.5 + .5 * Math.sin(1.7 * band));
-    const glyph = density < .17 ? 4 : density < .28 ? 5 : density < .60 ? 6 : 7;
+    const glyph = density < .17 ? 3 : density < .28 ? 4 : density < .60 ? 5 : 6;
     stamp(word, glyph, 1, x, y);
     if (ridge > .75) {
       word.globalAlpha = (ridge - .75) * (1.45 + 1.35 * Math.cos(1.7 * band));
@@ -348,29 +350,107 @@ function monumentLayers(w, h, orbit) {
   word.lineWidth = .75 / sx;
   word.strokeStyle = RED;
   word.strokeText(name, x0, y0);
-  return {word: word.canvas, field: field.canvas};
+  const cap = sy * (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 2;
+  return {word: word.canvas, trail: trail.canvas, letters, beads, crown: h / 2 - cap, foot: h / 2 + cap};
+}
+
+// Recursive 8 by 8 ordered dither, 0 to 1. Each step keeps a subset of the marks in the step below it.
+const bayer = (x, y) => {
+  let v = 0;
+  for (let bit = 0; bit < 3; bit++) {
+    const a = x >> bit & 1, b = y >> bit & 1;
+    v += ((a ^ b) * 2 + b) << 2 * (2 - bit);
+  }
+  return (v + .5) / 64;
+};
+
+// Every line of copy in the footer, measured against the canvas.
+function copyBoxes(footer, origin) {
+  const boxes = [], range = document.createRange(), walk = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    if (!walk.currentNode.data.trim() || walk.currentNode.parentElement.closest('.sr-only')) continue;
+    range.selectNodeContents(walk.currentNode);
+    boxes.push(...range.getClientRects());
+  }
+  for (const el of footer.querySelectorAll('svg, .foot-status, a[target]')) boxes.push(el.getBoundingClientRect());
+  return boxes.map(b => [b.left - origin.left, b.top - origin.top, b.right - origin.left, b.bottom - origin.top]);
+}
+
+// The character field behind the footer. It is full at the wordmark and loses marks, weight
+// and light every 50px on the way up until nothing is left at the top edge. Copy stays on plain ground.
+function orbitField(w, h, top, band, layers, orbit, copy) {
+  const phone = w < 640, cw = phone ? 6 : 8, ch = phone ? 8 : 10, pitch = phone ? .34 : .26;
+  const cols = Math.ceil(w / cw), rows = Math.ceil((top + band) / ch);
+  const field = surface(w, h), stamp = monumentAtlas(cw, ch, [GRAPHITE]);
+  const crown = top + layers.crown, foot = top + layers.foot;
+  const rise = 50, steps = Math.ceil(crown / rise), fall = (band - layers.foot) / 3, inset = (w - cols * cw) / 2;
+  // One pixel per cell. Any cell the letters or the red orbit touch stays empty, so no mark is cut.
+  const taken = document.createElement('canvas');
+  taken.width = cols;
+  taken.height = rows;
+  const g = taken.getContext('2d', {willReadFrequently: true});
+  g.setTransform(1 / cw, 0, 0, 1 / ch, -inset / cw, 0);
+  layers.letters(g, top);
+  for (const [x, y] of layers.beads) g.fillRect(x - cw / 2, top + y - ch / 2, cw, ch);
+  const ink = g.getImageData(0, 0, cols, rows).data, marks = Array.from({length: steps}, () => []);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (ink[(r * cols + c) * 4 + 3] > 24) continue;
+    const x = inset + (c + .5) * cw, y = (r + .5) * ch;
+    const step = Math.max(0, Math.ceil((crown - y) / rise));
+    const left = y > foot ? 1 - Math.ceil((y - foot) / fall) / 4 : 1 - step / steps;
+    if (left <= 0) continue;
+    let gap = 99;
+    for (const [x0, y0, x1, y1] of copy) gap = Math.min(gap, Math.hypot(Math.max(x0 - x, x - x1, 0), Math.max(y0 - y, y - y1, 0)));
+    if (gap < 12) continue;
+    const ridge = .5 + .5 * Math.cos(TAU * (orbit.contour(x, y - top) - 1) / pitch);
+    const rank = bayer(c, r) / (left ** 1.7 * (.45 + .55 * ridge) * smooth(4, 30, gap));
+    if (rank < 1) marks[step].push({rank, x, y, light: mix(.45, 1, left), glyph: Math.floor(4.9 * left * (.35 + .65 * ridge))});
+  }
+  // Copy takes more room in some steps than in others. Hold the ink of each one below the step under it.
+  const weight = [1, 1, 2, 2, 2];
+  let room = Infinity;
+  for (const [step, list] of marks.entries()) {
+    let used = 0;
+    for (const {x, y, light, glyph} of list.sort((a, b) => a.rank - b.rank)) {
+      if (used + weight[glyph] > room) break;
+      used += weight[glyph];
+      field.globalAlpha = light;
+      stamp(field, glyph, 0, x, y);
+    }
+    // The letters share the first step, so its own marks set no limit.
+    if (step) room = used * .8;
+  }
+  return field.canvas;
 }
 
 export async function apsidalMonument(canvas) {
   const fonts = await Promise.all([document.fonts.load('800 120px Geist'), document.fonts.load('800 12px "JetBrains Mono"')]);
   if (fonts.some(faces => !faces.length)) return;
   const rest = 4.2;
-  let layers, orbit, px = 0, py = 0, power = 0, inside = false;
-  canvas.addEventListener('pointermove', event => {
-    const box = canvas.getBoundingClientRect();
+  const footer = canvas.closest('footer'), zone = footer.querySelector('.foot-monument');
+  let layers, field, orbit, top = 0, h = 0, px = 0, py = 0, power = 0, inside = false;
+  // The canvas takes no pointer events, so the empty band under the wordmark listens for it.
+  zone.addEventListener('pointermove', event => {
+    const box = zone.getBoundingClientRect();
     px = event.clientX - box.left;
     py = event.clientY - box.top;
     inside = true;
   });
-  for (const type of ['pointerleave', 'pointercancel']) canvas.addEventListener(type, () => { inside = false; });
+  for (const type of ['pointerleave', 'pointercancel']) zone.addEventListener(type, () => { inside = false; });
   stage(canvas, {
     startAtRest: true,
-    size(w, h) {
+    size(w, full) {
+      const origin = canvas.getBoundingClientRect(), band = zone.getBoundingClientRect();
+      top = Math.round(band.top - origin.top);
+      h = Math.round(band.height);
       orbit = orbitPlate(w, h);
       layers = monumentLayers(w, h, orbit);
+      field = orbitField(w, full, top, h, layers, orbit, copyBoxes(footer, origin));
     },
-    draw(ctx, w, h, t, dt) {
+    // Everything below is drawn from the top of the monument band, h pixels tall.
+    draw(ctx, w, full, t, dt) {
       ctx.save();
+      ctx.translate(0, top);
       const time = t - rest, cx = w * (-.13 + .30 * Math.sin(time * .24)), cy = -h * .72;
       const light = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w * .615, h * 1.22) * 1.42);
       light.addColorStop(.46, CREAM + '00');
@@ -384,7 +464,8 @@ export async function apsidalMonument(canvas) {
       ctx.fillStyle = light;
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'destination-over';
-      ctx.drawImage(layers.field, 0, 0, w, h);
+      ctx.drawImage(layers.trail, 0, 0, w, h);
+      ctx.drawImage(field, 0, -top, w, full);
 
       power = dt === Infinity ? 0 : mix(power, inside ? 1 : 0, 1 - Math.exp(-dt * (inside ? 10 : 4)));
       if (power > .005) {
@@ -417,7 +498,7 @@ export async function apsidalMonument(canvas) {
       }
       ctx.globalCompositeOperation = 'destination-over';
       ctx.fillStyle = '#111111';
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, -top, w, full);
       ctx.restore();
     },
   }, rest);
