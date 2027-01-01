@@ -149,8 +149,16 @@ test('web exports: attestation text, signer recovery, file names and relative pa
   const source = name => read('web/' + name).toString(), inspector = source('inspector.js');
   for (const name of ['apsidal_dispute_2570.md','apsidal_bundle_2570.json','apsidal_dispute_${r.rail_id}.md','apsidal_bundle_${r.rail_id}.json']) assert.ok(inspector.includes(name),name);
   assert.ok(source('app.js').includes("save('apsidal_receipt_verification.json'"));
-  // A root-relative path would break a deployment below a subfolder.
-  assert.doesNotMatch(source('index.html'),/(?:href|src)="(?:\/|https?:)/);
+  // Only deliberate outbound navigation may leave the subfolder. Assets
+  // must still resolve locally and no URL may be root-relative.
+  const html = source('index.html'), outbound = html.match(/<a\b[^>]*\bhref="https?:[^>]+>/g) ?? [];
+  assert.equal(outbound.length,8);
+  for (const link of outbound) {
+    assert.match(link,/href="https:\/\/(?:github\.com|filecoin\.blockscout\.com)\//);
+    assert.match(link,/target="_blank" rel="noopener noreferrer"/);
+  }
+  assert.doesNotMatch(html,/\b(?:href|src)=["']\/|\bsrc=["']https?:/i);
+  assert.equal(html.match(/\bhref=["']https?:/gi)?.length,outbound.length);
   for (const name of ['app.js','inspector.js','wallet.js','ui.js']) assert.doesNotMatch(source(name),/(?:fetch|import)\(?\s*['"`]\//);
 });
 

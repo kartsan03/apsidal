@@ -11,7 +11,7 @@ const hash = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x 
 // Runs a scene only while it is on screen. A settled frame is always present.
 function stage(canvas, scene, rest = 6) {
   const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, t = 0, last = 0, frame = 0, visible = false;
+  let w = 0, h = 0, t = scene.startAtRest ? rest : 0, last = 0, frame = 0, visible = false;
   const paint = dt => {
     ctx.clearRect(0, 0, w, h);
     scene.draw(ctx, w, h, t, dt);
@@ -39,6 +39,8 @@ function stage(canvas, scene, rest = 6) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     scene.size?.(w, h);
     if (!visible || reduced.matches) { const keep = t; t = rest; paint(Infinity); t = keep; }
+    else if (scene.startAtRest) paint(0);
+    if (visible && !reduced.matches && !frame) update();
   }).observe(canvas);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(canvas);
   reduced.addEventListener('change', update);
@@ -228,6 +230,197 @@ export function addressField(canvas, listed, onchain) {
       }
     }
   }}, 3);
+}
+
+// The same ellipse determines the paths, the spacing of the type's engraved
+// bands and both apsides. Project its long axis on a slight incline.
+function orbitPlate(w, h) {
+  const a = .46 * w, b = .405 * h, e = .54, focus = w / 2 - a * e, tilt = .42 * h / w;
+  const path = (angle, scale = 1) => {
+    const x = focus + a * scale * (e + Math.cos(angle));
+    return [x, h / 2 + b * scale * Math.sin(angle) - tilt * (x - w / 2)];
+  };
+  // Solve the ellipse equation for scale at a given glyph center.
+  const contour = (x, y) => {
+    const u = (x - focus) / a, v = (y - h / 2 + tilt * (x - w / 2)) / b;
+    return (Math.sqrt(u * u + (1 - e * e) * v * v) - e * u) / (1 - e * e);
+  };
+  return {path, contour};
+}
+
+function surface(w, h) {
+  const sheet = document.createElement('canvas');
+  sheet.width = 2 * w;
+  sheet.height = 2 * h;
+  const g = sheet.getContext('2d');
+  g.scale(2, 2);
+  return g;
+}
+
+// Each stamp occupies whole pixels on the 2x source. Measure the actual ink
+// of each character so that the middle dot and the @ share a center.
+function monumentAtlas(cw, ch) {
+  const chars = '·:-=+*#@', colors = ['#3A3934', RED, CREAM];
+  const g = surface(cw * chars.length, ch * colors.length);
+  g.font = `800 ${cw * 1.6}px "JetBrains Mono"`;
+  for (const [i, char] of [...chars].entries()) {
+    const m = g.measureText(char);
+    const x = (i + .5) * cw - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+    const y = ch / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    colors.forEach((color, row) => {
+      g.fillStyle = color;
+      g.fillText(char, x, y + row * ch);
+    });
+  }
+  return (ctx, glyph, row, x, y) => ctx.drawImage(g.canvas, glyph * cw * 2, row * ch * 2, cw * 2, ch * 2,
+    Math.round(2 * x - cw) / 2, Math.round(2 * y - ch) / 2, cw, ch);
+}
+
+function monumentLayers(w, h, orbit) {
+  const cw = clamp(Math.round(w / 240), 3, 7), ch = Math.round(cw * 1.32);
+  const stamp = monumentAtlas(cw, ch), field = surface(w, h), word = surface(w, h);
+  const pitch = w < 640 ? .145 : .095;
+  // Walk each contour at approximately constant screen-space intervals.
+  for (let i = -Math.floor(.87 / pitch); i <= 12; i++) {
+    const scale = 1 + i * pitch;
+    const step = 1 / (w * scale);
+    let remaining = 0, previous = orbit.path(0, scale), n = 0;
+    for (let t = 0; t < TAU; t += step) {
+      const [x, y] = orbit.path(t, scale);
+      remaining -= Math.hypot(x - previous[0], y - previous[1]);
+      previous = [x, y];
+      if (remaining > 0) continue;
+      remaining += cw * 1.15;
+      n++;
+      if (x < -cw || x > w + cw || y < -ch || y > h + ch) continue;
+      field.globalAlpha = i === 0 ? .9 : 1 - .25 * Math.abs(1 - scale);
+      const mark = n % 5 === 0 ? 1 : cw < 5 ? 2 : 0;
+      stamp(field, i === 0 ? (n % 4 ? 2 : 3) : mark, i === 0 ? 1 : 0, x, y);
+    }
+  }
+
+  const mask = surface(w, h), face = '800 120px Geist', name = 'APSIDAL';
+  mask.font = face;
+  mask.letterSpacing = '-2px';
+  const m = mask.measureText(name);
+  const sx = w * .866 / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+  const sy = Math.min(h * .70, w * .135 + 18) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+  mask.translate(w / 2, h / 2);
+  mask.scale(sx, sy);
+  const x0 = (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2;
+  const y0 = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  mask.fillStyle = RED;
+  mask.fillText(name, x0, y0);
+  // A black clearance around each letter keeps the orbits out of its edges.
+  field.globalCompositeOperation = 'destination-out';
+  field.globalAlpha = 1;
+  field.drawImage(mask.canvas, 0, 0, w, h);
+  field.setTransform(mask.getTransform());
+  field.font = face;
+  field.letterSpacing = mask.letterSpacing;
+  field.lineWidth = 2 * cw / sx;
+  field.strokeText(name, x0, y0);
+  const cols = Math.ceil(w / cw), rows = Math.ceil(h / ch);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = w / 2 + (c - (cols - 1) / 2) * cw, y = h / 2 + (r - (rows - 1) / 2) * ch;
+    const band = (orbit.contour(x, y) - 1) / pitch;
+    const ridge = .5 + .5 * Math.cos(TAU * band);
+    const grain = hash(r * cols + c);
+    const density = ridge * .25 + grain * .25 + .5 * (.5 + .5 * Math.sin(1.7 * band));
+    const glyph = density < .17 ? 4 : density < .28 ? 5 : density < .60 ? 6 : 7;
+    stamp(word, glyph, 1, x, y);
+    if (ridge > .75) {
+      word.globalAlpha = (ridge - .75) * (1.45 + 1.35 * Math.cos(1.7 * band));
+      stamp(word, glyph, 2, x, y);
+      word.globalAlpha = 1;
+    }
+  }
+  word.globalCompositeOperation = 'destination-in';
+  word.drawImage(mask.canvas, 0, 0, w, h);
+  word.globalCompositeOperation = 'destination-over';
+  word.globalAlpha = cw < 5 ? .23 : .085;
+  word.drawImage(mask.canvas, 0, 0, w, h);
+  word.globalAlpha = 1;
+  word.globalCompositeOperation = 'source-over';
+  word.setTransform(mask.getTransform());
+  word.font = face;
+  word.letterSpacing = mask.letterSpacing;
+  word.lineWidth = .75 / sx;
+  word.strokeStyle = RED;
+  word.strokeText(name, x0, y0);
+  return {word: word.canvas, field: field.canvas};
+}
+
+export async function apsidalMonument(canvas) {
+  const fonts = await Promise.all([document.fonts.load('800 120px Geist'), document.fonts.load('800 12px "JetBrains Mono"')]);
+  if (fonts.some(faces => !faces.length)) return;
+  const rest = 4.2;
+  let layers, orbit, px = 0, py = 0, power = 0, inside = false;
+  canvas.addEventListener('pointermove', event => {
+    const box = canvas.getBoundingClientRect();
+    px = event.clientX - box.left;
+    py = event.clientY - box.top;
+    inside = true;
+  });
+  for (const type of ['pointerleave', 'pointercancel']) canvas.addEventListener(type, () => { inside = false; });
+  stage(canvas, {
+    startAtRest: true,
+    size(w, h) {
+      orbit = orbitPlate(w, h);
+      layers = monumentLayers(w, h, orbit);
+    },
+    draw(ctx, w, h, t, dt) {
+      ctx.save();
+      const time = t - rest, cx = w * (-.13 + .30 * Math.sin(time * .24)), cy = -h * .72;
+      const light = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w * .615, h * 1.22) * 1.42);
+      light.addColorStop(.46, CREAM + '00');
+      light.addColorStop(.58, CREAM + '55');
+      light.addColorStop(.68, CREAM);
+      light.addColorStop(.72, CREAM);
+      light.addColorStop(.83, CREAM + '55');
+      light.addColorStop(.96, CREAM + '00');
+      ctx.drawImage(layers.word, 0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.drawImage(layers.field, 0, 0, w, h);
+
+      power = dt === Infinity ? 0 : mix(power, inside ? 1 : 0, 1 - Math.exp(-dt * (inside ? 10 : 4)));
+      if (power > .005) {
+        const radius = Math.min(w * .28, 180);
+        const aperture = ctx.createRadialGradient(px, py, 0, px, py, radius);
+        aperture.addColorStop(0, CREAM);
+        aperture.addColorStop(.45, CREAM + '88');
+        aperture.addColorStop(.65 + .1 * Math.sin(time * 3), RED + '66');
+        aperture.addColorStop(1, RED + '00');
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.globalAlpha = power;
+        ctx.fillStyle = aperture;
+        ctx.fillRect(px - radius, py - radius, 2 * radius, 2 * radius);
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      for (const offset of [0, Math.PI]) {
+        const [x, y] = orbit.path(time * .15 + offset);
+        const r = (w < 640 ? 2.5 : 4) + .35 * Math.sin(t * 2 + offset);
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, 6 * r);
+        halo.addColorStop(0, RED + '88');
+        halo.addColorStop(.48, RED + '32');
+        halo.addColorStop(1, RED + '00');
+        ctx.fillStyle = halo;
+        ctx.fillRect(x - 6 * r, y - 6 * r, 12 * r, 12 * r);
+        ctx.fillStyle = RED;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+        ctx.strokeStyle = RED + 'A0';
+        ctx.beginPath(); ctx.arc(x, y, 2 * r, 0, TAU); ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    },
+  }, rest);
 }
 
 // Bench instrument. The trace is the delay model. Holding crosses immediate recomputation on day 56.
